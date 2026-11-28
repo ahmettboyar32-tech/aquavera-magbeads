@@ -27,7 +27,8 @@ A single static page, no build step, no external requests. Opens offline from a 
 ```
 index.html            the whole site (HTML, CSS, JS)
 assets/
-  fonts/              self-hosted Instrument Serif, Hanken Grotesk, JetBrains Mono
+  fonts/              self-hosted Schibsted Grotesk (variable)
+  seq/                94-frame image sequence for the scroll-driven zoom (AI animation)
   img/                lab photos, team photo, video posters
   video/              lab footage + one AI-generated animation (labelled on the page)
   logo.svg, logo-mark.svg
@@ -40,7 +41,7 @@ Run it: double-click `index.html`, or serve the folder:
 python -m http.server 8000   # then open http://localhost:8000
 ```
 
-Details: responsive down to 360 px, keyboard focus styles, alt text on every image, `prefers-reduced-motion` turns off the entrance, reveal and schematic animations and gives the videos controls.
+Details: responsive down to 360 px, keyboard focus styles, alt text on every image, `prefers-reduced-motion` turns off the scroll zoom, entrance, reveal and schematic animations and gives the videos controls.
 
 ## Team
 
