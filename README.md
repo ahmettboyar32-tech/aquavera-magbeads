@@ -28,7 +28,7 @@ A single static page, no build step, no external requests. Opens offline from a 
 index.html            the whole site (HTML, CSS, JS)
 assets/
   fonts/              self-hosted Schibsted Grotesk (variable)
-  seq/                94-frame image sequence for the scroll-driven zoom (AI animation)
+  seq/                241-frame sequence for the scroll-driven zoom (AI animation)
   img/                lab photos, team photo, video posters
   video/              lab footage + one AI-generated animation (labelled on the page)
   logo.svg, logo-mark.svg
