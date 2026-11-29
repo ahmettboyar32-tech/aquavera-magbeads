@@ -30,7 +30,8 @@ A single static page, no build step, no external requests. Opens offline from a 
 index.html            the whole site (HTML, CSS, JS)
 assets/
   fonts/              self-hosted Schibsted Grotesk (variable)
-  seq/                241-frame sequence for the scroll-driven zoom (AI animation)
+  seq/                241-frame WebP sequence for the scroll-linked zoom (AI animation)
+  docs/               downloadable PDFs
   img/                lab photos, team photo, video posters
   video/              lab footage + one AI-generated animation (labelled on the page)
   logo.svg, logo-mark.svg
@@ -42,6 +43,8 @@ Run it: double-click `index.html`, or serve the folder:
 ```bash
 python -m http.server 8000   # then open http://localhost:8000
 ```
+
+English and Turkish (switch top right, or add ?lang=tr to the link). An interactive magnet demo shows the drop, catch, collect and reuse cycle.
 
 Details: responsive down to 360 px, keyboard focus styles, alt text on every image, `prefers-reduced-motion` turns off the scroll zoom, entrance, reveal and schematic animations and gives the videos controls.
 
