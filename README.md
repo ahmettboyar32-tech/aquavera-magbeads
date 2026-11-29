@@ -3,7 +3,9 @@
 <p align="center"><b>Magnetically recoverable biobeads for greywater pretreatment.</b><br>
 A high-school laboratory project from Otomotiv İhracatçıları Birliği MTAL, Bursa.</p>
 
-<p align="center"><img src="docs/screenshot.jpg" alt="AquaVera website hero" width="100%"></p>
+<p align="center"><a href="https://ahmettboyar32-tech.github.io/aquavera-magbeads/"><b>→ Open the website</b></a></p>
+
+<p align="center"><a href="https://ahmettboyar32-tech.github.io/aquavera-magbeads/"><img src="docs/screenshot.jpg" alt="AquaVera website hero" width="100%"></a></p>
 
 ## The project
 
