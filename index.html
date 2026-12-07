@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AquaVera MagBeads · Biobeads for greywater</title>
+<title>AquaVera MagBeads · Magnetic beads for used household water</title>
 <meta name="description" content="AquaVera MagBeads: beads of chitosan, coconut-shell biochar and magnetic particles for greywater pretreatment. A high-school lab project in early testing.">
 <meta name="theme-color" content="#0A1A21">
 <meta property="og:title" content="AquaVera MagBeads">
@@ -17,7 +17,7 @@
   --bg:#FBFBFC; --tile:#F0F3F4; --ink:#10232B; --body:#4A5B63; --line:#E2E7E9;
   --dark:#0A1A21; --dark-2:#12262E; --on-dark:#F5F7F8; --on-dark-2:#A9BBC1;
   --teal:#00716C; --mint:#7FE0D4; --amber:#9A4A16; --amber-d:#F2BE8C;
-  --font:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;--font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ease:cubic-bezier(.16,1,.3,1); --edge:clamp(20px,5vw,64px); --max:1200px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -67,7 +67,8 @@ section{padding:clamp(88px,12vw,160px) 0}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 46% 44% at 50% 47%,rgba(10,26,33,.88) 0%,rgba(10,26,33,.7) 55%,rgba(10,26,33,0) 100%),linear-gradient(to bottom,rgba(10,26,33,0) 70%,rgba(10,26,33,.85) 96%)}
 .hero-head{position:relative;z-index:2;max-width:900px;margin:0 auto;text-align:center;padding:clamp(72px,12vh,140px) var(--edge) 32px}
 .hero h1{color:var(--on-dark);font-size:clamp(46px,7.4vw,104px);letter-spacing:-.035em;line-height:.98}
-.hero h1 span{color:var(--on-dark-2)}
+.hero h1.wordmark{font-size:clamp(68px,12vw,176px);font-weight:600;font-stretch:92%;letter-spacing:-.035em;line-height:.9}
+.hero h1.wordmark span{display:block;margin-top:.12em;font-size:.3em;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
 .hero .lede{margin:26px auto 0;max-width:560px;color:var(--on-dark)}
 .hero h1,.hero .lede,.hero .btn.ghost{text-shadow:0 2px 18px rgba(5,14,18,.75)}
 .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
@@ -98,15 +99,17 @@ section{padding:clamp(88px,12vw,160px) 0}
 @media (max-width:860px){.problem{grid-template-columns:1fr}}
 
 /* zoom: scroll-driven */
-.zoom{background:#0A1A21;height:100vh;height:100svh;position:relative;padding:0}
-.zoom .stick{position:relative;height:100%;overflow:hidden}
+.zoom{background:#0A1A21;height:230vh;position:relative;padding:0}
+.zoom .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .zoom canvas{position:absolute;inset:0;width:100%;height:100%}
 .zoom .bead{position:absolute;left:50%;top:50%;width:min(600px,max(70vmin,80vw));aspect-ratio:1;transform:translate(-50%,-50%) scale(.6);opacity:0;will-change:transform,opacity}
 .zoom .bead svg{width:100%;height:100%;overflow:visible}
+.zoom #char,.zoom #mag{transform-box:fill-box;transform-origin:center;opacity:0}
 .zoom .lines{position:absolute;left:0;right:0;top:clamp(76px,12vh,120px);text-align:center;padding:0 var(--edge);pointer-events:none}
 .zoom .lines p{position:absolute;left:0;right:0;margin:0 auto;max-width:none;font-size:clamp(30px,4.4vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1.05;color:var(--on-dark);opacity:0;transform:translateY(12px);padding:0 var(--edge);text-shadow:0 2px 24px rgba(0,0,0,.45)}
 .zoom .label{left:50%;transform:translateX(-50%);bottom:24px}
-.zoom .callout{opacity:0;transition:opacity .4s}
+.zoom .callout{opacity:0}
+.zoom .callout line{stroke-dasharray:160;stroke-dashoffset:160}
 .zoom .callout text{font:700 22px var(--font);fill:var(--on-dark)}
 .zoom .callout text.s{font:400 16px var(--font);fill:var(--on-dark-2)}
 .zoom .callout line{stroke:var(--on-dark-2);stroke-width:1.5}
@@ -114,9 +117,21 @@ section{padding:clamp(88px,12vw,160px) 0}
 
 /* making */
 .making{display:grid;grid-template-columns:1fr 360px;gap:clamp(40px,7vw,110px);align-items:center}
-.recipe{list-style:none;counter-reset:s;margin-top:36px;display:grid;gap:4px}
-.recipe li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:16px 0;border-top:1px solid var(--line);font-size:18px;color:var(--ink)}
-.recipe li::before{content:counter(s);font-weight:700;color:var(--teal)}
+.recipe{list-style:none;counter-reset:s;margin-top:36px;display:grid;gap:0;position:relative}
+.recipe::before{content:"";position:absolute;left:23px;top:24px;bottom:24px;width:2px;background:var(--line)}
+.recipe::after{content:"";position:absolute;left:23px;top:24px;width:2px;height:calc((100% - 48px)*var(--fill,0));background:var(--teal);transition:height .6s var(--ease)}
+.recipe li{display:grid;grid-template-columns:48px 1fr;gap:18px;padding:14px 0;position:relative;z-index:1}
+.recipe .ri{width:48px;height:48px;padding:9px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line);fill:none;stroke:var(--line);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:box-shadow .5s,stroke .5s}
+.recipe .ri path{stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset 1.1s var(--ease)}
+.recipe b{display:block;font-size:22px;letter-spacing:-.015em;color:var(--ink);opacity:.4;transition:opacity .5s;padding-top:10px}
+.recipe li>div>p{display:grid;grid-template-rows:0fr;overflow:hidden;font-size:17px;margin-top:6px;opacity:0;transform:translateY(-6px);transition:grid-template-rows .6s var(--ease),opacity .6s var(--ease),transform .6s var(--ease);max-height:0}
+.recipe li.open .ri{box-shadow:inset 0 0 0 2px var(--teal);stroke:var(--teal)}
+.recipe li.open .ri path{stroke-dashoffset:0}
+.recipe li.open b{opacity:1}
+.recipe li.open>div>p{opacity:1;transform:none;max-height:200px}
+.recipe .warn{font-size:14px!important;color:var(--amber)}
+@media (prefers-reduced-motion:reduce){.recipe li>div>p{opacity:1;transform:none;max-height:none}.recipe .ri path{stroke-dashoffset:0}.recipe b{opacity:1}}
+
 .vframe{position:relative;border-radius:26px;overflow:hidden;background:#000;aspect-ratio:9/16}
 .vframe video{width:100%;height:100%;object-fit:cover}
 @media (max-width:860px){.making{grid-template-columns:1fr}.vframe{max-width:340px}}
@@ -128,15 +143,28 @@ section{padding:clamp(88px,12vw,160px) 0}
 .ph{position:relative;min-height:240px}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pairs .ph:first-child{border-radius:24px 0 0 24px;overflow:hidden}.pairs .ph:last-child{border-radius:0 24px 24px 0;overflow:hidden}
-.data{grid-column:span 5;padding:32px}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:16px}
+.data{grid-column:span 6;padding:32px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-family:var(--mono);margin-top:16px}
 th,td{text-align:left;padding:12px 4px;border-bottom:1px solid #D9E0E2;font-size:16px}
 th{font-size:13px;font-weight:500;color:var(--body)}
 td{color:var(--ink)}
 td.down{color:var(--teal);font-weight:700}
 .note{font-size:15px;margin-top:16px}
-.copper{grid-column:span 7;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:4px;background:none}
-.copper .ph:first-child{border-radius:24px 0 0 24px;overflow:hidden}.copper .ph:last-child{border-radius:0 24px 24px 0;overflow:hidden}
+.cu{grid-column:span 7;display:grid;grid-template-columns:1fr 1fr;background:var(--tile)}
+.cu-stage{position:relative;min-height:420px;background:#111;touch-action:pan-y;cursor:grab;overflow:hidden}
+.cu-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .5s var(--ease),transform .7s var(--ease)}
+.cu-img.on{opacity:1;transform:none}
+.cu-swipe{position:absolute;right:12px;bottom:12px;font-size:12px;font-weight:600;padding:5px 9px;border-radius:8px;background:rgba(10,26,33,.8);color:var(--on-dark)}
+.cu-side{padding:30px;display:flex;flex-direction:column;gap:18px}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);position:relative}
+.seg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--ink);transition:transform .45s var(--ease)}
+.seg[data-k="1"]::before{transform:translateX(100%)}
+.seg button{position:relative;z-index:1;font:700 16px/1 var(--font);padding:14px 10px;border:0;background:none;border-radius:999px;color:var(--ink);cursor:pointer;transition:color .3s}
+.seg button[aria-selected="true"]{color:#fff}
+.cu-val b{display:block;font-family:var(--mono);font-weight:500;font-size:clamp(34px,3.4vw,46px);letter-spacing:-.03em;color:var(--ink);line-height:1.05}
+.cu-val span{display:block;margin-top:8px;font-size:16px}
+.cu-scale{margin-top:auto}.cu-scale img{width:100%;height:120px;object-fit:cover;border-radius:14px}.cu-scale figcaption{font-size:13px;margin-top:6px}
+
 .mag{grid-column:span 5;position:relative;min-height:460px;background:#000}
 .mag video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .list{grid-column:span 6;padding:32px}
@@ -145,11 +173,12 @@ td.down{color:var(--teal);font-weight:700}
 .list li::before{content:"";width:9px;height:9px;margin-top:9px;border-radius:50%;background:var(--teal)}
 .list.next h3{color:var(--amber)}
 .list.next li::before{background:none;border:2px solid var(--amber)}
-@media (max-width:1000px){.pairs,.data,.copper,.mag,.list{grid-column:span 12}.mag{min-height:540px}}
-@media (max-width:560px){.copper{grid-template-columns:1fr 1fr}.copper .ph:last-child{grid-column:span 2;border-radius:0 0 24px 24px}.copper .ph:first-child{border-radius:24px 0 0 0}.copper .ph:nth-child(2){border-radius:0 24px 0 0;overflow:hidden}.ph{min-height:190px}}
+@media (max-width:1000px){.pairs,.data,.cu,.mag,.list,.ba{grid-column:span 12}.mag{min-height:540px}}
+@media (max-width:640px){.cu{grid-template-columns:1fr}.cu-stage{min-height:360px}}
+@media (max-width:560px){.ph{min-height:190px}}
 
 /* before/after compare */
-.ba{grid-column:span 7;background:none;overflow:visible}
+.ba{grid-column:span 6;background:none;overflow:visible}
 .ic{--pos:50%;position:relative;width:100%;aspect-ratio:var(--ratio,16/9);border-radius:24px;overflow:hidden;background:#0a0a0a;box-shadow:0 20px 60px rgba(10,26,33,.28);touch-action:none;-webkit-user-select:none;user-select:none;cursor:ew-resize}
 .ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 .ic-before{clip-path:inset(0 calc(100% - var(--pos)) 0 0);transition:clip-path .3s var(--ease)}
@@ -204,6 +233,7 @@ td.down{color:var(--teal);font-weight:700}
 .cmp td:first-child{color:var(--on-dark);font-weight:700}
 .cmp tr.us td{color:var(--on-dark)}
 .cmp tr.us td:first-child{color:var(--mint)}
+.take{margin-top:28px;color:var(--on-dark)!important}
 .soon{display:block;font-size:13px;color:var(--amber-d);margin-top:4px}
 
 /* roadmap */
@@ -249,8 +279,6 @@ td.down{color:var(--teal);font-weight:700}
 footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.08);padding:26px 0;color:var(--on-dark-2);font-size:13px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
-.reveal{opacity:.001;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-.reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -284,8 +312,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <main id="top">
 <header class="hero">
   <div class="hero-head">
-    <h1 class="enter" data-tr="Gri su için biyoboncuklar. <span>Mıknatısla toplanır.</span>">Biobeads for greywater. <span>Collected with a magnet.</span></h1>
-    <p class="lede enter" style="animation-delay:.12s" data-tr="Kitosan, hindistan cevizi kabuğu biyokömürü ve manyetik parçacıklardan, okul laboratuvarımızda üretiyoruz. Erken aşama. Testler sürüyor.">We make them from chitosan, coconut-shell biochar and magnetic particles, in our school lab. Early stage. Testing now.</p>
+    <h1 class="enter wordmark">AquaVera<span>MagBeads</span></h1>
+    <p class="lede enter" style="animation-delay:.12s" data-tr="Lavabo ve duştan gelen kullanılmış sudaki kiri tutmak için yaptığımız, sonra mıknatısla geri çekilen küçük boncuklar.">Small beads made to catch dirt from used sink and shower water, then pulled back out with a magnet.</p>
     <div class="ctas enter" style="animation-delay:.24s">
       <a class="btn primary" href="#inside" data-tr="Boncuğun içine bak">See inside a bead</a>
       <a class="btn ghost arrow" href="#evidence" data-tr="Sonuçları gör">See the results</a>
@@ -305,8 +333,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   </div>
   <ul class="trust">
     <li data-tr="GENÇ Ar-Ge “SU: Her Damla Bir Fikir” birinciliği">1st place, GENÇ Ar-Ge “SU: Her Damla Bir Fikir”</li>
-    <li data-tr="UNICEF ve Chery’ye sunuldu">Presented to UNICEF and Chery</li>
-    <li data-tr="Kitosan · Biyokömür · Mıknatıs">Chitosan · Biochar · Magnet</li>
+    <li data-tr="UNICEF’e ve otomobil üreticisi Chery’ye sunuldu">Presented to UNICEF and to carmaker Chery</li>
+    <li data-tr="Deniz ürünü kabukları · Hindistan cevizi kabuğu · Mıknatıs">Seafood shells · Coconut shells · A magnet</li>
   </ul>
 </header>
 
@@ -314,10 +342,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="wrap">
     <div class="reveal">
       <h2 id="problem-h" data-tr="Zor olan, onu sudan geri çıkarmak.">The hard part is getting it back out.</h2>
-      <p class="lede" data-tr="Küçük gri su sistemleri kiri tutan malzemeler kullanır. Sonra bu malzemenin sudan çıkarılması ve yenisiyle değiştirilmesi gerekir.">Small greywater systems use materials that catch dirt. Then the material has to come out of the water, and be replaced.</p>
+      <p class="lede" data-tr="Lavabo ve duş suyunu (gri su) yeniden kullanan küçük sistemler, kiri tutan malzemeler kullanır. Sonra bu malzemenin sudan geri çıkarılması ve yenisiyle değiştirilmesi gerekir.">Small systems that reuse sink and shower water (greywater) use materials that catch dirt. Then that material has to come back out of the water, and be replaced.</p>
     </div>
     <div class="problem reveal">
-      <div><h3 data-tr="Ayırmak">Separating</h3><p data-tr="Tozlar için filtre ya da çökmesi için zaman gerekir.">Powders need a filter or time to settle.</p></div>
+      <div><h3 data-tr="Ayırmak">Separating</h3><p data-tr="Tozu geri almak zordur: ya filtre gerekir ya da dibe çökmesini beklemek.">A powder is hard to get back: you need a filter, or must wait for it to sink.</p></div>
       <div><h3 data-tr="Değiştirmek">Replacing</h3><p data-tr="Kullanılan malzeme atılır, yenisi alınır.">Used material gets thrown out and bought again.</p></div>
       <div><h3 data-tr="Fikrimiz">Our idea</h3><p data-tr="Mıknatısın çekip çıkarabildiği bir boncuk. Yıka. Yeniden kullan.">A bead a magnet can pull out. Rinse it. Use it again.</p></div>
     </div>
@@ -329,9 +357,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <h2 id="inside-h" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Inside a bead</h2>
     <canvas id="seq" aria-hidden="true"></canvas>
     <div class="lines" aria-live="off">
-      <p data-r="0,.24" data-tr="Damla damla.">Drop by drop.</p>
-      <p data-r=".3,.62" data-tr="Her damla bir boncuk olur.">Each drop becomes a bead.</p>
-      <p data-r=".76,1.1" data-tr="İçinde: üç malzeme.">Inside: three materials.</p>
+      <p data-r="0,.2" data-tr="Damla damla.">Drop by drop.</p>
+      <p data-r=".24,.56" data-tr="Her damla bir boncuk olur.">Each drop becomes a bead.</p>
+      <p data-r=".64,1.2" data-tr="İçinde: üç malzeme.">Inside: three materials.</p>
     </div>
     <div class="bead" id="bead" role="img" aria-label="Drawing of a bead cross-section: chitosan body, biochar pieces and magnetic particles">
       <svg viewBox="-260 -260 520 520" aria-hidden="true">
@@ -351,8 +379,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
           <circle cx="-150" cy="20" r="9"/><circle cx="-30" cy="-130" r="8"/><circle cx="130" cy="-30" r="10"/><circle cx="20" cy="150" r="9"/><circle cx="-140" cy="-100" r="7"/><circle cx="150" cy="120" r="8"/><circle cx="-20" cy="40" r="7"/><circle cx="20" cy="-70" r="6"/><circle cx="-100" cy="150" r="7"/>
         </g>
         <circle r="200" fill="none" stroke="#7FE0D4" stroke-width="3"/>
-        <g class="callout" id="c1"><line x1="-160" y1="110" x2="-250" y2="190"/><text x="-250" y="218" text-anchor="start" data-tr="Kitosan">Chitosan</text><text class="s" x="-250" y="242" data-tr="Gövde">The body</text></g>
-        <g class="callout" id="c2"><line x1="-30" y1="128" x2="0" y2="240"/><text x="0" y="268" text-anchor="middle" data-tr="Biyokömür">Biochar</text><text class="s" x="0" y="292" text-anchor="middle" data-tr="Kir için gözenekler">Pores for dirt</text></g>
+        <g class="callout" id="c1"><line x1="-160" y1="110" x2="-250" y2="190"/><text x="-250" y="218" text-anchor="start" data-tr="Kitosan">Chitosan</text><text class="s" x="-250" y="242" data-tr="Bir arada tutar">Holds it together</text></g>
+        <g class="callout" id="c2"><line x1="-30" y1="128" x2="0" y2="240"/><text x="0" y="268" text-anchor="middle" data-tr="Biyokömür">Biochar</text><text class="s" x="0" y="292" text-anchor="middle" data-tr="Minik delikler, kire daha çok yüzey">Tiny holes, more surface for dirt</text></g>
         <g class="callout" id="c3"><line x1="150" y1="120" x2="240" y2="200"/><text x="250" y="226" text-anchor="end" data-tr="Manyetik parçacıklar">Magnetic particles</text><text class="s" x="250" y="250" text-anchor="end" data-tr="Mıknatısla çekilir">Pulled by a magnet</text></g>
       </svg>
     </div>
@@ -364,11 +392,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="wrap making">
     <div class="reveal">
       <h2 id="making-h" data-tr="Nasıl üretiyoruz.">How we make them.</h2>
-      <ol class="recipe">
-        <li data-tr="Kitosanı %1’lik asetik asitte çöz.">Dissolve chitosan in 1% acetic acid.</li>
-        <li data-tr="Önce biyokömürü, sonra manyetik parçacıkları karıştır.">Mix in biochar, then the magnetic particles.</li>
-        <li data-tr="Şırıngayla sodyum hidroksite damlat. Her damla katılaşır.">Drop it from a syringe into sodium hydroxide. Each drop turns solid.</li>
-        <li data-tr="Mıknatısla topla. pH nötr olana kadar yıka.">Collect with a magnet. Rinse to neutral pH.</li>
+      <ol class="recipe" id="recipe">
+        <li><svg class="ri" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6v14L6 38a4 4 0 0 0 4 6h28a4 4 0 0 0 4-6L34 20V6M12 6h24M10 32h28"/></svg><div><b data-tr="Kabuk tozunu çöz">Dissolve the shell powder</b><p data-tr="Yengeç ve karides kabuğundan elde edilen kitosanı %1’lik asetik aside, yani sirkedeki aside karıştırıyoruz. Koyu bir sıvıya dönüşüyor.">We stir chitosan, made from crab and shrimp shells, into 1% acetic acid, the acid in vinegar. It dissolves into a thick liquid.</p></div></li>
+        <li><svg class="ri" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32l-4 32H12zM24 4v20M18 30a6 6 0 0 0 12 0"/></svg><div><b data-tr="Önce kömür, sonra mıknatıs tozu">Add char, then magnet bits</b><p data-tr="Önce hindistan cevizi kabuğu biyokömürü: kire daha çok yüzey sunan gözenekli bir kömür. Sonra minik manyetik parçacıklar; böylece boncukları mıknatıs çekebilir.">First coconut-shell biochar, a porous charcoal that adds surface for dirt. Then tiny magnetic particles, so a magnet can pull the beads later.</p></div></li>
+        <li><svg class="ri" viewBox="0 0 48 48" aria-hidden="true"><path d="M30 4l14 14M34 8L16 26l-6 0 0-6L28 2M10 26l-6 6M20 38a4 4 0 1 0 0 .1"/></svg><div><b data-tr="Kostik sodaya damlat">Drip into caustic soda</b><p data-tr="Karışımı şırıngayla sodyum hidroksite (kostik soda) damlatıyoruz. Kostik soda asidi nötrler; her damla yumuşak bir küreye dönüşüp katılaşır.">We drip the mix from a syringe into sodium hydroxide (caustic soda). It cancels the acid, so each drop sets into a soft ball.</p><p class="warn" data-tr="Sodyum hidroksit cildi ve gözü yakar: eldiven ve gözlükle, yalnızca okul laboratuvarında.">Sodium hydroxide burns skin and eyes: gloves and goggles, in a school lab only.</p></div></li>
+        <li><svg class="ri" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6v16a10 10 0 0 0 20 0V6h-7v16a3 3 0 0 1-6 0V6zM14 13h7M27 13h7"/></svg><div><b data-tr="Topla ve yıka">Collect and rinse</b><p data-tr="Güçlü bir neodimyum mıknatıs boncukları çekip çıkarıyor. pH nötr olana (yaklaşık 7) kadar saf suyla yıkıyoruz; kostik soda kalmıyor.">A strong neodymium magnet pulls the beads out. We rinse them in distilled water until it reads neutral (pH about 7): no caustic soda left.</p></div></li>
       </ol>
     </div>
     <div class="vframe reveal">
@@ -381,20 +409,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section id="how" aria-labelledby="how-h" style="padding-top:0">
   <div class="wrap">
     <div class="reveal">
-      <h2 id="how-h" data-tr="Sen dene: damlat, tut, topla, yeniden kullan.">Try it: drop, catch, collect, reuse.</h2>
-      <p class="lede" data-tr="Mıknatısı suya sürükle, boncukları çıkar. Test ettiğimiz döngünün bir çizimi.">Drag the magnet into the water to pull the beads out. A drawing of the cycle we are testing.</p>
+      <h2 id="how-h" data-tr="Sen dene: damlat, topla, yıka, yeniden kullan.">Try it: drop, collect, rinse, reuse.</h2>
+      <p class="lede" data-tr="Mıknatısı sürükle: boncukları kirli sudan çek, temiz suda yıka, yeni kirli suya bırak. Test ettiğimiz döngünün bir çizimi; gerçek sonuç değil.">Drag the magnet: pull the beads out of the dirty water, rinse them in clean water, drop them into new dirty water. A drawing of the cycle we are testing, not real results.</p>
     </div>
     <div class="game reveal">
-      <canvas id="game" role="img" aria-label="Interactive drawing: beads drop from a syringe into dirty water, catch the dirt, a magnet pulls them out, they are rinsed and used again"></canvas>
-      <button class="gmag" id="gmag" type="button" aria-label="Magnet. Drag it, or use the arrow keys" data-tr-aria="Mıknatıs. Sürükle ya da ok tuşlarını kullan"></button>
+      <canvas id="game" role="img" aria-label="Interactive drawing: beads drop from a syringe into dirty water and catch dirt; you drag a magnet to collect them, rinse them in a beaker of clean water, and release them into new dirty water"></canvas>
+      <button class="gmag" id="gmag" type="button" aria-label="Magnet. Drag it, or move it with the arrow keys; Space lets the beads go" data-tr-aria="Mıknatıs. Sürükle ya da ok tuşlarıyla taşı; Boşluk boncukları bırakır"></button>
       <ol class="gsteps" aria-hidden="true">
-        <li data-tr="Damla">Drop</li><li data-tr="Tut">Catch</li><li data-tr="Topla">Collect</li><li data-tr="Yeniden">Reuse</li>
+        <li data-tr="Damla">Drop</li><li data-tr="Tut">Catch</li><li data-tr="Topla">Collect</li><li data-tr="Yıka">Rinse</li><li data-tr="Yeniden">Reuse</li>
       </ol>
-      <div class="gbar">
-        <p class="ghint" id="ghint" aria-live="polite"></p>
-        <button class="gbtn" id="gauto" type="button" data-tr="Mıknatısı benim için kullan">Use the magnet for me</button>
-        <button class="gbtn primary" id="greuse" type="button" hidden data-tr="Yıka ve yeniden kullan">Rinse and reuse</button>
-      </div>
+      <div class="gbar"><p class="ghint" id="ghint" aria-live="polite"></p></div>
       <span class="label" data-tr="Çizim">Drawing</span>
     </div>
   </div>
@@ -404,36 +428,49 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="wrap">
     <div class="reveal">
       <h2 id="ev-h" data-tr="İlk sonuçlar.">First results.</h2>
-      <p class="lede" data-tr="Laboratuvarda test suyu hazırladık: biri topraklı, biri deterjanlı, biri bakırlı. Her numuneye 30 boncuk. Yaklaşık bir saat.">We made test water in our lab: one with soil, one with detergent, one with copper. 30 beads per sample. About an hour.</p>
+      <p class="lede" data-tr="Laboratuvarda kendi kirli suyumuzu hazırladık: biri topraklı, biri deterjanlı, biri çözünmüş bakırlı (5 ppm bakır sülfat). Her birine 30 boncuk. Yaklaşık bir saat.">We mixed our own dirty water in the lab: one with soil, one with detergent, one with dissolved copper (5 ppm copper sulfate). 30 beads in each. About an hour.</p>
     </div>
     <div class="ev">
       <div class="ba reveal">
-        <div class="ic" data-image-compare data-initial="50" style="--ratio:1/1">
+        <div class="ic" data-image-compare data-initial="50" style="--ratio:4/5">
           <img class="ic-after" src="assets/img/soil-after.jpg" alt="After: the soil model water is clearer, beads rest at the bottom of the beaker">
-          <img class="ic-before" src="assets/img/soil-before.jpg" alt="Before: cloudy brown soil model water in a beaker">
+          <img class="ic-before" src="assets/img/soil-before-aligned.jpg" alt="Before: cloudy brown soil model water in a beaker">
           <div class="ic-line" aria-hidden="true"></div>
           <button class="ic-handle" type="button" role="slider" aria-label="Compare soil water before and after the beads" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
           </button>
           <span class="ic-badge l" aria-hidden="true" data-tr="Önce">Before</span><span class="ic-badge r" aria-hidden="true" data-tr="Sonra">After</span>
         </div>
-        <p class="ba-note" data-tr="Topraklı su, 30 boncukla bir saat önce ve sonra. Karşılaştırmak için sürükle. Denemeden iki fotoğraf; açıları farklı.">Soil water, before and after an hour with 30 beads. Drag to compare. Two photos from the trial; the framing differs.</p>
+        <p class="ba-note" data-tr="Topraklı su, 30 boncukla bir saat önce ve sonra. Karşılaştırmak için sürükle. İki gerçek fotoğraf; farklı boy beherlerde (250 ml ve 400 ml) çekildi, ağızları hizalansın diye öncekini büyüttük.">Soil water, before and after an hour with 30 beads. Drag to compare. Two real photos, taken in different-size lab glasses (250 ml and 400 ml); we enlarged the first so the rims line up.</p>
       </div>
       <div class="data reveal">
         <h3 data-tr="Önce → sonra">Before → after</h3>
         <table>
-          <thead><tr><th scope="col" data-tr="Su">Water</th><th scope="col">pH</th><th scope="col">TDS (ppm)</th><th scope="col" data-tr="Değişim">Change</th></tr></thead>
+          <thead><tr><th scope="col" data-tr="Su">Water</th><th scope="col">pH</th><th scope="col">TDS (ppm)</th><th scope="col" data-tr="TDS değişimi">TDS change</th></tr></thead>
           <tbody>
             <tr><td data-tr="Topraklı">Soil</td><td>7.99 → 7.88</td><td>127 → 119</td><td class="down">−6.3%</td></tr>
             <tr><td data-tr="Deterjanlı">Detergent</td><td>8.89 → 7.97</td><td>256 → 243</td><td class="down">−5.1%</td></tr>
           </tbody>
         </table>
-        <p class="note" data-tr="İki numune de daha berrak göründü. Bunlar ilk denemeler. TDS tek bir kirleticiyi değil, çözünmüş her şeyi ölçer.">Both samples looked clearer. These are first runs. TDS measures everything dissolved, not one pollutant.</p>
+        <p class="note" data-tr="TDS suda ne kadar madde çözündüğünü milyonda bir (ppm) olarak gösterir; pH ise suyun asidik (7’nin altı) mi bazik (7’nin üstü) mi olduğunu.">TDS is how much is dissolved in the water, in parts per million; pH shows acidic (below 7) or soapy-basic (above 7).</p>
+        <p class="note" data-tr="İki numune de daha az bulanık göründü. Bunlar ilk denemeler, henüz tekrarlanmadı. TDS’nin biraz düşmesi suyun temiz ya da güvenli olduğu anlamına gelmez.">Both samples looked less cloudy. These are first runs, not repeated yet. A small TDS drop does not mean the water is clean or safe.</p>
       </div>
-      <div class="copper reveal">
-        <div class="ph"><img src="assets/img/copper-before.jpg" alt="Copper sulfate sample before beads"><span class="label" data-tr="Bakır, önce">Copper, before</span></div>
-        <div class="ph"><img src="assets/img/copper-after.jpg" alt="Copper sulfate sample with beads after the trial"><span class="label" data-tr="Sonra">After</span></div>
-        <div class="ph"><img src="assets/img/copper-scale.jpg" alt="Copper test kit colour scale, 0.5 to 5 ppm"><span class="label" data-tr="Test kiti skalası">Test-kit scale</span></div>
+      <div class="cu">
+        <div class="cu-stage" id="cuStage" aria-live="polite">
+          <img class="cu-img on" src="assets/img/copper-before.jpg" alt="5 ppm copper sulfate sample before the beads: deep colour">
+          <img class="cu-img" src="assets/img/copper-after.jpg" alt="The same copper sample after an hour with beads, beads at the bottom">
+          <span class="label" data-tr="Bakır sülfat numunesi">Copper sulfate sample</span>
+          <span class="cu-swipe" aria-hidden="true" data-tr="Kaydır ↔">Swipe ↔</span>
+        </div>
+        <div class="cu-side">
+          <h3 data-tr="Bakır testi">Copper test</h3>
+          <div class="seg" role="tablist" aria-label="Copper before or after">
+            <button role="tab" type="button" aria-selected="true" data-k="0" data-tr="Önce">Before</button>
+            <button role="tab" type="button" aria-selected="false" data-k="1" data-tr="Sonra · 1 saat">After · 1 h</button>
+          </div>
+          <div class="cu-val"><b id="cuBig"></b><span id="cuSmall"></span></div>
+          <figure class="cu-scale"><img src="assets/img/copper-scale.jpg" alt="Copper test kit colour scale from 0.5 to 5 ppm"><figcaption data-tr="Test kiti renk skalası (0,5–5 ppm)">Test-kit colour scale (0.5–5 ppm)</figcaption></figure>
+        </div>
       </div>
       <div class="mag reveal">
         <video src="assets/video/lab-magnet.mp4" poster="assets/img/poster-lab-magnet.jpg" muted loop playsinline preload="metadata" aria-label="Lab footage: a magnet collecting beads"></video>
@@ -443,18 +480,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <h3 data-tr="Yapılanlar">Done</h3>
         <ul>
           <li data-tr="Boncukları ürettik ve mıknatısla çıkardık.">Made beads and pulled them out with a magnet.</li>
-          <li data-tr="Topraklı ve deterjanlı suda pH, TDS ve berraklığı karşılaştırdık.">Compared pH, TDS and clarity in soil and detergent water.</li>
-          <li data-tr="Bakırı test kitinin renk skalasıyla kontrol ettik.">Checked copper with a test-kit colour scale.</li>
-          <li data-tr="Boncukları yıkayıp yeniden kullandık.">Rinsed the beads and used them again.</li>
+          <li data-tr="Topraklı ve deterjanlı suda pH’ı ve çözünmüş maddeyi (TDS) ölçtük, bulanıklıklarını karşılaştırdık.">Measured pH and dissolved solids (TDS) in the soil and detergent water, and compared how cloudy they looked.</li>
+          <li data-tr="Bakırı, rengini test kitinin renk tablosuyla eşleştirerek kontrol ettik.">Checked copper by matching its colour to a test-kit chart.</li>
+          <li data-tr="Boncukları yıkayıp yeniden kullandık. İkinci kullanımda ne kadar iyi çalıştıklarını henüz ölçmedik.">Rinsed the beads and used them again. We have not yet measured how well they work the second time.</li>
         </ul>
       </div>
       <div class="list next reveal">
         <h3 data-tr="Sırada">Next</h3>
         <ul>
-          <li data-tr="Her testi aynı su hacmi ve boncuk kütlesiyle tekrarlamak.">Repeat every test with the same water volume and bead mass.</li>
-          <li data-tr="Giderimi, geri dönen boncuk oranını ve tekrar kullanım döngülerini ölçmek.">Measure removal, how many beads come back, and reuse cycles.</li>
-          <li data-tr="Gerçek gri suyla test etmek. Boncukların suya ne bıraktığını kontrol etmek.">Test real greywater. Check what the beads release.</li>
-          <li data-tr="Litre başına maliyeti hesaplamak.">Work out cost per litre.</li>
+          <li data-tr="Her testi aynı miktarda su ve aynı ağırlıkta boncukla tekrarlamak.">Repeat every test with the same amount of water and the same weight of beads.</li>
+          <li data-tr="Boncukların ne kadar kir çıkardığını, mıknatısın kaçını geri aldığını ve kaç kez yeniden kullanılabildiklerini ölçmek.">Measure how much dirt the beads take out, how many the magnet gets back, and how many times they can be reused.</li>
+          <li data-tr="Gerçek lavabo ve duş suyuyla test etmek. Boncukların suya bir şey bırakıp bırakmadığını kontrol etmek.">Test real used sink and shower water. Check whether the beads leave anything behind in the water.</li>
+          <li data-tr="Boncukların litre su başına maliyetini hesaplamak.">Work out what the beads would cost per litre of water.</li>
         </ul>
       </div>
     </div>
@@ -465,20 +502,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="wrap">
     <div class="reveal">
       <h2 id="cmp-h" data-tr="Var olanların yanında.">Next to what exists.</h2>
-      <p class="lede" data-tr="Bu yöntemler bugün çalışıyor ve geçmemiz gereken çıta bunlar. Kitosan, biyokömür ve manyetik boncuklar daha önce de birleştirildi; biz kendi karışımımızı gri su için test ediyoruz.">These options work today. They are the bar we have to meet. Chitosan, biochar and magnetic beads have been combined before; we are testing our mix for greywater.</p>
+      <p class="lede" data-tr="Bu yöntemler bugün çalışıyor ve ulaşmamız gereken çıta bunlar. Kitosan, biyokömür ve manyetik parçacıkları daha önce başkaları da birleştirdi; biz kendi karışımımızı gri su için test ediyoruz.">These methods work today. They are the bar we have to reach. Others have combined chitosan, biochar and magnetic particles before; we are testing our own mix for greywater.</p>
     </div>
     <div class="cmp reveal">
       <table>
         <thead><tr><th scope="col" data-tr="Yöntem">Option</th><th scope="col" data-tr="İyi olduğu">Good at</th><th scope="col" data-tr="Sudan nasıl ayrılır">How it leaves the water</th></tr></thead>
         <tbody>
           <tr><td data-tr="Aktif karbon">Activated carbon</td><td data-tr="Birçok kirleticiyi tutmak">Catching many pollutants</td><td data-tr="Filtre ya da çöktürme, sonra değiştirilir">Filter or settling, then replaced</td></tr>
-          <tr><td data-tr="Membranlar">Membranes</td><td data-tr="İnce ayırma">Fine separation</td><td data-tr="Yerinde kalır, basınç ve temizlik ister">Stays in place, needs pressure and cleaning</td></tr>
-          <tr><td data-tr="Biyolojik arıtma">Biological treatment</td><td data-tr="Organik maddeyi parçalamak">Breaking down organic matter</td><td data-tr="Canlı bir süreç, zaman ve alan ister">Living process, needs time and space</td></tr>
-          <tr><td data-tr="Manyetik adsorbanlar">Magnetic adsorbents</td><td data-tr="Manyetik geri kazanım">Magnetic recovery</td><td data-tr="Mıknatıs">Magnet</td></tr>
-          <tr class="us"><td>AquaVera MagBeads</td><td data-tr="Doğal ve atık kökenli malzemeler<span class=&quot;soon&quot;>Henüz karşılaştırılmadı</span>">Natural and waste-based materials<span class="soon">Still to be compared</span></td><td data-tr="Mıknatıs, yıkama, yeniden kullanım<span class=&quot;soon&quot;>Döngüler henüz ölçülmedi</span>">Magnet, rinse, reuse<span class="soon">Cycles still to be measured</span></td></tr>
+          <tr><td data-tr="Membranlar">Membranes</td><td data-tr="Çok küçük parçacıkları süzmek">Filtering out very small particles</td><td data-tr="Sabit bir süzgeç; su basınçla geçirilir, temizlik ister">A fixed filter; water is pushed through, and it needs cleaning</td></tr>
+          <tr><td data-tr="Biyolojik arıtma">Biological treatment</td><td data-tr="Organik maddeyi parçalamak">Breaking down organic matter</td><td data-tr="İşi mikroplar yapar; zaman ve alan ister">Microbes do the work; needs time and space</td></tr>
+          <tr><td data-tr="Mevcut manyetik malzemeler">Existing magnetic materials</td><td data-tr="Mıknatısla sudan geri çekilmek">Being pulled back out with a magnet</td><td data-tr="Mıknatıs">Magnet</td></tr>
+          <tr class="us"><td>AquaVera MagBeads</td><td data-tr="Doğal ve atık kökenli malzemeler<span class=&quot;soon&quot;>Henüz karşılaştırılmadı</span>" data-tr="Çoğu doğal ve atık kökenli malzemeler<span class=&quot;soon&quot;>Henüz diğerleriyle karşılaştırılmadı</span>">Mostly natural, waste-based materials<span class="soon">Not yet compared with the others</span></td><td data-tr="Mıknatıs, yıkama, yeniden kullanım<span class=&quot;soon&quot;>Döngüler henüz ölçülmedi</span>" data-tr="Mıknatıs, yıkama, yeniden kullanım<span class=&quot;soon&quot;>Kaç kez kullanılabildiği henüz ölçülmedi</span>">Magnet, rinse, reuse<span class="soon">How many reuses: not measured yet</span></td></tr>
         </tbody>
       </table>
     </div>
+    <p class="lede take" data-tr="Boncuklarımız kir tutmayı, mıknatısla toplanmayı ve yeniden kullanımı birleştirmeye çalışıyor; var olanlardan iyi olduğunu henüz göstermedik.">Our beads try to combine catching dirt with magnet pick-up and reuse; we have not yet shown they beat what exists.</p>
   </div>
 </section>
 
@@ -486,14 +524,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="wrap">
     <div class="reveal">
       <h2 id="prog-h" data-tr="Sırada ne var.">What comes next.</h2>
-      <p class="lede" data-tr="Küçük gri su sistemleri kuran ekiplere boncuk sağlamak istiyoruz. Önce boncukların kendini kanıtlaması gerekiyor.">We want to supply teams who build small greywater systems. First, the beads have to prove themselves.</p>
+      <p class="lede" data-tr="Planımız: küçük gri su sistemleri kuran ekiplere boncuk sağlamak. Önce boncukların kendini kanıtlaması gerekiyor.">Our plan: supply beads to teams who build small greywater systems. First, the beads have to prove themselves.</p>
     </div>
     <ol class="road reveal">
-      <li class="now"><small data-tr="Şimdi">Now</small><b data-tr="Dikkatli testler">Careful tests</b><p data-tr="Aynı hacim, aynı boncuk kütlesi, tekrarlı.">Same volume, same bead mass, repeated.</p></li>
-      <li><small data-tr="Sırada">Next</small><b data-tr="Gerçek gri su">Real greywater</b><p data-tr="Gerçek numuneler. Boncukların suya ne bıraktığına bakmak.">Real samples. Check what the beads release.</p></li>
+      <li class="now"><small data-tr="Şimdi">Now</small><b data-tr="Dikkatli testler">Careful tests</b><p data-tr="Aynı miktarda su, aynı ağırlıkta boncuk, birkaç kez.">Same amount of water, same weight of beads, done several times.</p></li>
+      <li><small data-tr="Sırada">Next</small><b data-tr="Gerçek gri su">Real greywater</b><p data-tr="Gerçek kullanılmış su. Boncukların suya bir şey bırakıp bırakmadığına bakmak.">Real used water. Check whether the beads leave anything in it.</p></li>
       <li><small data-tr="Sonra">Then</small><b data-tr="Üreticilerle konuşmak">Talk to builders</b><p data-tr="Boncuk sistemin neresine girer? Ne yapması gerekir?">Where would a bead fit? What must it do?</p></li>
       <li><small data-tr="Sonra">Then</small><b data-tr="Numune partileri">Sample batches</b><p data-tr="Test etmeleri için küçük partiler.">Small batches for them to test.</p></li>
-      <li><small data-tr="İleride">Later</small><b data-tr="Litre başına maliyet">Cost per litre</b><p data-tr="Ölçülen ömür ve verimden.">From measured lifetime and yield.</p></li>
+      <li><small data-tr="İleride">Later</small><b data-tr="Litre başına maliyet">Cost per litre</b><p data-tr="Boncukların ne kadar dayandığına ve bir partiden kaç tane çıktığına göre.">Based on how long beads last and how many one batch makes.</p></li>
     </ol>
   </div>
 </section>
@@ -556,7 +594,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="wrap">
     <h2 id="ref-h" class="reveal" data-tr="Kaynaklar.">Sources.</h2>
     <ol class="refs reveal">
-      <li><div>Hourlier, F., Masse, A., Jaouen, P., Lakel, A., Gerente, C., Faur, C., &amp; Le Cloirec, P. (2010). Formulation of synthetic greywater as an evaluation tool for wastewater recycling technologies. <i>Environmental Technology</i>, 31(2), 215–223. <a href="https://doi.org/10.1080/09593330903431547">doi.org/10.1080/09593330903431547</a><em data-tr="Neden önce hazırladığımız suyla test ediyoruz.">Why we test with made-up water first.</em></div></li>
+      <li><div>Hourlier, F., Masse, A., Jaouen, P., Lakel, A., Gerente, C., Faur, C., &amp; Le Cloirec, P. (2010). Formulation of synthetic greywater as an evaluation tool for wastewater recycling technologies. <i>Environmental Technology</i>, 31(2), 215–223. <a href="https://doi.org/10.1080/09593330903431547">doi.org/10.1080/09593330903431547</a><em data-tr="Neden önce laboratuvarda hazırladığımız suyla test ediyoruz.">Why we test with lab-mixed water first.</em></div></li>
       <li><div>Jang, H., Kang, S., &amp; Kim, J. (2024). Identification of membrane fouling with greywater filtration by porous membranes. <i data-tr="Membranlar">Membranes</i>, 14(2), 46. <a href="https://doi.org/10.3390/membranes14020046">doi.org/10.3390/membranes14020046</a><em data-tr="Başka çalışmalar da hazırlanmış gri su kullanıyor.">Others also use prepared greywater.</em></div></li>
       <li><div>Al-Wabel, M. I., Ahmad, M., Usman, A. R. A., &amp; Al-Farraj, A. S. F. (2021). Designing chitosan based magnetic beads with conocarpus waste-derived biochar for efficient sulfathiazole removal from contaminated water. <i>Saudi Journal of Biological Sciences</i>, 28(11), 6218–6229. <a href="https://doi.org/10.1016/j.sjbs.2021.06.072">doi.org/10.1016/j.sjbs.2021.06.072</a><em data-tr="Bizden önce yapılmış benzer boncuklar.">Similar beads, made before us.</em></div></li>
       <li><div>AquaVera team (2026). <i>Manyetik Kitosan Biyoboncuklar ile Gri Su Arıtımı</i>. TEKNOFEST Project Detail Report, 28 June 2026.<em data-tr="Bu sayfadaki sayıların kaynağı.">Where the numbers on this page come from.</em></div></li>
@@ -567,7 +605,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="dark center" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
     <h2 id="contact-h" class="reveal" data-tr="Bizimle test etmek ister misin?">Want to test with us?</h2>
-    <p class="lede reveal" data-tr="Laboratuvarlar ve gri su sistemi üreten ekipler arıyoruz.">We are looking for labs and greywater system builders.</p>
+    <p class="lede reveal" data-tr="Bizimle test yapacak laboratuvarlar ve gri su sistemi kuran ekipler arıyoruz.">We are looking for labs, and for teams who build greywater systems, to run tests with us.</p>
     <a class="mailto reveal" href="mailto:ahmettboyar32@gmail.com">ahmettboyar32@gmail.com</a>
   </div>
 </section>
@@ -607,139 +645,210 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   function loadSeq(){if(loaded)return;loaded=true;for(var i=1;i<=N;i++){var im=new Image();im.decoding='async';im.src='assets/seq/f'+('00'+i).slice(-3)+'.webp';if(i===1)im.onload=function(){onScrollSafe()};imgs.push(im)}}
   function zsize(){var d=Math.min(devicePixelRatio||1,2);zc.width=zc.clientWidth*d;zc.height=zc.clientHeight*d}
   function nearest(n){for(var k=0;k<N;k++){var a=imgs[n-k],b=imgs[n+k];if(a&&a.complete&&a.naturalWidth)return a;if(b&&b.complete&&b.naturalWidth)return b}return null}
+  var charG=document.getElementById('char'),magG=document.getElementById('mag');
   function zdraw(p){
-    // frames run linearly over the first 70% of the scroll, so one scroll step moves only a few frames
-    var fi=Math.round(clamp(p/.7)*(N-1)),fade=1-ez((p-.7)/.1),W=zc.width,H=zc.height,im=nearest(fi);
+    // frames over the first 58% of the stage; then the bead opens layer by layer
+    var fi=Math.round(clamp(p/.58)*(N-1)),fade=1-ez((p-.56)/.1),W=zc.width,H=zc.height,im=nearest(fi);
     zx.fillStyle='#0A1A21';zx.fillRect(0,0,W,H);
-    if(im&&fade>0){var s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;
+    if(im&&fade>0){var s=Math.max(W/im.naturalWidth,H/im.naturalHeight)*(1+.06*clamp(p/.58)),w=im.naturalWidth*s,h=im.naturalHeight*s;
       zx.globalAlpha=fade;zx.drawImage(im,(W-w)/2,(H-h)*.55,w,h);zx.globalAlpha=1}
-    var b=ez((p-.73)/.11);bead.style.opacity=b;bead.style.transform='translate(-50%,-50%) scale('+L(.7,1,b)+')';
-    calls.forEach(function(c,k){c.style.opacity=ez((p-.86-k*.035)/.04)});
-    lines.forEach(function(el){var r=el.dataset.r.split(',').map(Number),a=ez((p-r[0])/.05)*(1-ez((p-r[1]+.03)/.05));el.style.opacity=a;el.style.transform='translateY('+(1-a)*12+'px)'});
+    var b=ez((p-.58)/.12);bead.style.opacity=b;bead.style.transform='translate(-50%,-50%) scale('+L(.55,1,b)+') rotate('+L(-18,0,b)+'deg)';
+    charG.style.opacity=ez((p-.68)/.08);charG.style.transform='scale('+L(.6,1,ez((p-.68)/.08))+')';
+    magG.style.opacity=ez((p-.74)/.08);magG.style.transform='scale('+L(1.6,1,ez((p-.74)/.08))+')';
+    calls.forEach(function(c,k){var a=ez((p-.8-k*.05)/.06);c.style.opacity=a>0?1:0;var ln=c.querySelector('line');ln.style.strokeDashoffset=160*(1-a);[].forEach.call(c.querySelectorAll('text'),function(tx){tx.style.opacity=ez((p-.83-k*.05)/.05)})});
+    lines.forEach(function(el){var r=el.dataset.r.split(',').map(Number),a=ez((p-r[0])/.05)*(1-ez((p-r[1]+.03)/.05));el.style.opacity=a;el.style.transform='translateY('+(1-a)*14+'px)'});
     lab.style.opacity=fade;
   }
   var onScrollSafe=function(){};
   if(reduce){zs.classList.add('static');zsize();zdraw(1)}
   else{
     var ticking=false;
-    function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;var r=zs.getBoundingClientRect(),t=(innerHeight-r.top)/(innerHeight+r.height);zdraw(clamp((t-.18)/.6))})}
+    // progress eases toward the scroll position, so a jerky wheel still plays smoothly; a fast scroll just passes through
+    var zp=0,zt=0;function target(){var r=zs.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))}
+    function onScroll(){zt=target();if(ticking)return;ticking=true;requestAnimationFrame(function tick(){zp+=(zt-zp)*.16;if(Math.abs(zt-zp)<.0005)zp=zt;zdraw(zp);if(zp!==zt)requestAnimationFrame(tick);else ticking=false})}
     addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',function(){zsize();onScroll()});zsize();onScroll();
     onScrollSafe=onScroll;
     // fetch the 241 frames only when the section is two screens away
     new IntersectionObserver(function(es,o){if(es[0].isIntersecting){loadSeq();o.disconnect()}},{rootMargin:'200% 0px'}).observe(zs);
   }
 
-  // ---- magnet game: drop -> catch -> collect (visitor drags the magnet) -> rinse & reuse
+  // ---- magnet game: drop -> catch -> collect -> rinse (visitor dips the magnet in clean water) -> reuse (lower into new water, let go)
+  // Physical rules: glass is solid (magnet and beads only pass through a beaker's open top), beads stay in water or on the magnet,
+  // water never turns fully clear (measured TDS change is ~5-6%).
   var G=(function(){
-    var cv=document.getElementById('game'),cx=cv.getContext('2d'),mag=document.getElementById('gmag'),hint=document.getElementById('ghint'),
-        bAuto=document.getElementById('gauto'),bReuse=document.getElementById('greuse'),chips=[].slice.call(document.querySelectorAll('.gsteps li'));
-    var W=1000,H=562,scale=1,state='drop',beads=[],dirt=[],t=0,dropT=0,cycle=1,auto=null,rinse=0,visible=false,running=false,last=0;
-    var NB=14,R=13,L={},M={x:0,y:0,w:44,h:120,drag:null};
-    var HINT={en:{drop:'The mixture drops from the syringe. Each drop sets into a bead.',catch:'The beads sit in the water. Dirt settles on them.',collect:'Drag the magnet into the water.',out:'All beads out. No filter needed.',rinse:'Rinsing the beads in clean water…'},
-              tr:{drop:'Karışım şırıngadan damlıyor. Her damla bir boncuk oluyor.',catch:'Boncuklar suda bekliyor. Kir üzerlerine tutunuyor.',collect:'Mıknatısı suya sürükle.',out:'Bütün boncuklar dışarıda. Filtreye gerek yok.',rinse:'Boncuklar temiz suda yıkanıyor…'}};
+    var cv=document.getElementById('game'),cx=cv.getContext('2d'),mag=document.getElementById('gmag'),hint=document.getElementById('ghint'),chips=[].slice.call(document.querySelectorAll('.gsteps li'));
+    var W=1000,H=562,scale=1,state='drop',beads=[],dirt=[],rdirt=[],t=0,dropT=0,cycle=1,lift=null,visible=false,running=false,last=0,hintKey='';
+    var ripples=[],lastTip={A:false,B:false},NB=14,R=13,TH=6,A={},B={},M={x:0,y:0,w:44,h:120,drag:null,vx:0},tall=false;
+    var TXT={en:{drop:'The mixture drops from the syringe. Each drop sets into a bead.',catch:'Some dirt sticks to the beads. Drag the magnet into the water to collect them.',some:'Some beads are still in the water.',out:'Now rinse them: dip the magnet into the clean water and move it around.',clean:'Rinsed. Lower the magnet into the new dirty water and let go.',dirty:'Dirty water',cleanw:'Clean water',cyc:'Cycle '},
+             tr:{drop:'Karışım şırıngadan damlıyor. Her damla bir boncuk oluyor.',catch:'Kirin bir kısmı boncuklara tutunuyor. Boncukları toplamak için mıknatısı suya sürükle.',some:'Bazı boncuklar hâlâ suda.',out:'Şimdi yıka: mıknatısı temiz suya daldır ve gezdir.',clean:'Yıkandı. Mıknatısı yeni kirli suya indir ve bırak.',dirty:'Kirli su',cleanw:'Temiz su',cyc:'Döngü '}};
     function lang(){return document.documentElement.lang==='tr'?'tr':'en'}
-    function say(k){hint.textContent=HINT[lang()][k]+(cycle>1&&k==='catch'?(lang()==='tr'?' (Döngü '+cycle+')':' (Cycle '+cycle+')'):'')}
+    function say(k){hintKey=k;hint.textContent=TXT[lang()][k]+(cycle>1&&k==='catch'?' ('+TXT[lang()].cyc+cycle+')':'')}
     function rnd(){return Math.random()}
-    function home(){if(L.tall){M.x=W*.84;M.y=L.top-M.h/2-40}else{M.x=Math.min(W-70,L.bx+L.bw/2+150);M.y=L.top-20}}
+    function beaker(bx,bw,bh,bot,water){var b={bx:bx,bw:bw,bh:bh,bot:bot,top:bot-bh,x0:bx-bw/2,x1:bx+bw/2};b.water=b.top+bh*water;return b}
+    function home(){M.x=tall?W*.8:(A.x1+B.x0)/2;M.y=(tall?Math.min(A.top,B.top):A.top)-M.h/2-50}
     function layout(){
       var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!r.width)return;cv.width=r.width*d;cv.height=r.height*d;H=W*r.height/r.width;scale=r.width/W;cx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
-      var tall=H>W*1.1;R=tall?24:13;M.w=tall?78:44;M.h=tall?200:120;
-      var bw=tall?W*.76:Math.min(440,W*.5),bh=tall?H*.34:Math.min(330,H*.5);L={tall:tall,bx:tall?W*.5:W*.44,bw:bw,bh:bh,bot:H-(tall?H*.3:Math.max(90,H*.16))};L.top=L.bot-bh;L.water=L.top+bh*.2;L.tip=L.top-46;
-      if(!M.drag&&!auto&&state!=='collect')home();
+      var was=tall;tall=H>W*1.1;R=tall?22:13;M.w=tall?70:44;M.h=tall?180:120;
+      if(tall){var bot=H*.7;A=beaker(W*.32,W*.5,H*.3,bot,.2);B=beaker(W*.8,W*.3,H*.2,bot,.25)}
+      else{var bot2=H-90,bh=Math.min(320,H*.52);A=beaker(W*.36,390,bh,bot2,.2);B=beaker(W*.8,210,bh*.72,bot2,.25)}
+      A.tip=A.top-46;
+      if(!M.drag&&!lift&&(state==='drop'||was!==tall))home();
+      if(!magOk(M.x,M.y)){M.drag=null;lift=null;home()}
+      dirt.forEach(function(d){if(d.b===-1){d.x=A.x0+TH+8+rnd()*(A.bw-2*TH-16);d.y=A.water+10+rnd()*(A.bot-A.water-TH-20)}});
+      rdirt.forEach(function(d){d.x=B.x0+TH+4+rnd()*(B.bw-2*TH-8);d.y=B.water+4+rnd()*(B.bot-B.water-TH-10)});
+      clampAll();
     }
-    function newWater(){dirt=[];for(var i=0;i<90;i++)dirt.push({x:L.bx-L.bw/2+14+rnd()*(L.bw-28),y:L.water+12+rnd()*(L.bot-L.water-24),r:(1.6+rnd()*2.6)*(L.tall?1.8:1),b:-1,a:rnd()*6.28,ph:rnd()*6.28,al:1,dy:0,vy:0})}
+    function inWater(b,x,y){return x>b.x0+TH&&x<b.x1-TH&&y>b.water&&y<b.bot-TH}
+    function newWater(){dirt=dirt.filter(function(d){return d.b>=0});for(var i=0;i<90;i++)dirt.push({x:A.x0+TH+8+rnd()*(A.bw-2*TH-16),y:A.water+10+rnd()*(A.bot-A.water-TH-20),r:(1+rnd()*1.4)*(tall?1.7:1),b:-1,a:rnd()*6.28,ph:rnd()*6.28,can:rnd()<.3,loose:rnd()<.5,fa:0})}
     function mark(i){chips.forEach(function(c,k){c.classList.toggle('on',k===i)})}
-    function reset(){beads=[];dropT=0;t=0;state='drop';auto=null;M.drag=null;home();newWater();say('drop');mark(0);bReuse.hidden=true;bAuto.hidden=false}
-    function walls(b){var l=L.bx-L.bw/2+R+6,r=L.bx+L.bw/2-R-6;if(b.x<l){b.x=l;b.vx*=-.3}if(b.x>r){b.x=r;b.vx*=-.3}if(b.y>L.bot-R-6){b.y=L.bot-R-6;b.vy*=-.15;b.vx*=.9}}
-    function onMag(px,py){return{x:Math.max(M.x-M.w/2,Math.min(M.x+M.w/2,px)),y:Math.max(M.y-M.h/2,Math.min(M.y+M.h/2,py))}}
+    function reset(){beads=[];rdirt=[];dropT=0;t=0;cycle=1;state='drop';lift=null;M.drag=null;newWater();home();say('drop');mark(0)}
+    // --- magnet collision: a rect may be above a rim, fully outside a beaker, or fully inside its glass
+    function magOk(x,y){var x0=x-M.w/2,x1=x+M.w/2,y1=y+M.h/2,y0=y-M.h/2;if(y0<4||x0<2*R+4||x1>W-2*R-4||y1>A.bot)return false;
+      if(state==='drop'&&x1>A.bx-24&&x0<A.bx+24&&y0<A.tip)return false; // the syringe is solid too
+      return [A,B].every(function(k){if(y1<=k.top)return true;if(x1<=k.x0-2||x0>=k.x1+2)return true;return x0>=k.x0+TH&&x1<=k.x1-TH&&y1<=k.bot-TH})}
+    function moveMag(tx,ty){ // sub-steps so a fast drag cannot tunnel through glass
+      var dx=tx-M.x,dy=ty-M.y,n=Math.max(1,Math.ceil(Math.sqrt(dx*dx+dy*dy)/6)),sx=dx/n,sy=dy/n,ox=M.x;
+      for(var i=0;i<n;i++){if(magOk(M.x+sx,M.y+sy)){M.x+=sx;M.y+=sy}else if(magOk(M.x+sx,M.y))M.x+=sx;else if(magOk(M.x,M.y+sy))M.y+=sy;else break}
+      M.vx=M.x-ox;clampAll()}
+    function magIn(k){return M.x-M.w/2>=k.x0+TH-.5&&M.x+M.w/2<=k.x1-TH+.5&&M.y+M.h/2>k.top}
+    function tipIn(k){return magIn(k)&&M.y+M.h/2>k.water}
+    // --- keep every bead out of glass and out of the magnet body
+    // one projection for every bead: out of the magnet body, out of glass walls and bottoms, above the bench, on the canvas
+    function inOpening(k,x){return x>k.x0+TH&&x<k.x1-TH}
+    function pushGlass(p){[A,B].forEach(function(k){
+      if(p.y+R<=k.top)return;
+      var inner=inOpening(k,M.x); // magnet over this beaker's mouth: keep its beads on the inside
+      [[k.x0,k.x0+TH],[k.x1-TH,k.x1]].forEach(function(w,wi){
+        if(p.x+R>w[0]-1&&p.x-R<w[1]+1){var toInner=inner?(wi===0?w[1]+R+1:w[0]-R-1):(wi===0?w[0]-R-2:w[1]+R+2);p.x=toInner}});
+      if(p.x>k.x0&&p.x<k.x1&&p.y>k.bot-TH-R)p.y=k.bot-TH-R});
+      p.y=Math.min(A.bot-R,Math.max(R,p.y));p.x=Math.max(R,Math.min(W-R,p.x))}
+    function pushMag(p,sidewaysOnly){var hw=M.w/2+R,hh=M.h/2+R,qx=p.x-M.x,qy=p.y-M.y;
+      if(Math.abs(qx)<hw&&Math.abs(qy)<hh){if(sidewaysOnly==="down"){p.y=M.y+hh;return}if(hw-Math.abs(qx)<hh-Math.abs(qy))p.x=M.x+(qx<0?-hw:hw);else p.y=M.y+(qy<0?-hh:hh)}}
+    function badP(p){if(Math.abs(p.x-M.x)<M.w/2+R-2&&Math.abs(p.y-M.y)<M.h/2+R-2)return true;
+      return [A,B].some(function(k){return p.y+R>k.top+1&&((p.x+R>k.x0&&p.x-R<k.x0+TH)||(p.x-R<k.x1&&p.x+R>k.x1-TH))})}
+    function clampBead(b){
+      if(b.s){var p={x:M.x+b.s.x,y:M.y+b.s.y};
+        for(var it=0;it<4;it++){pushMag(p);pushGlass(p)}
+        var gx=Math.max(0,Math.abs(p.x-M.x)-M.w/2),gy=Math.max(0,Math.abs(p.y-M.y)-M.h/2);if(badP(p)||gx*gx+gy*gy>6.25*R*R){p.x=M.x+Math.max(-M.w/2,Math.min(M.w/2,b.s.x));p.y=M.y+M.h/2+R;pushGlass(p);if(badP(p)){p.y=M.y-M.h/2-R;pushGlass(p)}}
+        b.s.x=p.x-M.x;b.s.y=p.y-M.y;b.x=p.x;b.y=p.y;return}
+      var l=A.x0+TH+R,rr=A.x1-TH-R;if(b.x<l){b.x=l;b.vx=Math.abs(b.vx)*.3}if(b.x>rr){b.x=rr;b.vx=-Math.abs(b.vx)*.3}if(b.y>A.bot-TH-R){b.y=A.bot-TH-R;b.vy*=-.15;b.vx*=.9}
+      var q={x:b.x,y:b.y},fit=function(){q.x=Math.max(l,Math.min(rr,q.x));q.y=Math.min(A.bot-TH-R,q.y)},over=function(){return Math.abs(q.x-M.x)<M.w/2+R-2&&Math.abs(q.y-M.y)<M.h/2+R-2};
+      var touched=Math.abs(q.x-M.x)<M.w/2+R+1&&Math.abs(q.y-M.y)<M.h/2+R+1;pushMag(q,lift?"down":0);fit();if(over()){pushMag(q,"side");fit();if(over()){q.x=q.x<M.x?M.x+M.w/2+R:M.x-M.w/2-R;fit()}}if(touched&&!lift&&tipIn(A)){b.s={x:q.x-M.x,y:q.y-M.y};b.x=q.x;b.y=q.y;return} // a bead the magnet touches in the water sticksb.x=q.x;b.y=q.y;
+    }
+    function clampAll(){beads.forEach(clampBead)}
+    function stuckOffsetsGather(b){var hw=M.w/2+R-2,hh=M.h/2+R-2;b.s.x*=.97;b.s.y+=(M.h/2+R-b.s.y)*.06;
+      if(Math.abs(b.s.x)<hw&&Math.abs(b.s.y)<hh){if(hw-Math.abs(b.s.x)<hh-Math.abs(b.s.y))b.s.x=(b.s.x<0?-1:1)*hw;else b.s.y=(b.s.y<0?-1:1)*hh}}
     function step(dt){
       t+=dt;
-      if(state==='drop'){dropT+=dt;if(beads.length<NB&&dropT>.28){dropT=0;beads.push({x:L.bx+(rnd()-.5)*4,y:L.tip+6,vx:(rnd()-.5)*30,vy:40,s:null})}
-        if(beads.length===NB&&t>NB*.28+1.6){state='catch';t=0;say('catch');mark(1)}}
-      if(state==='catch'){dirt.forEach(function(d){if(d.b<0&&rnd()<dt*.9){var bi=-1,bd=1e9;beads.forEach(function(b,i){var q=(b.x-d.x)*(b.x-d.x)+(b.y-d.y)*(b.y-d.y);if(q<bd){bd=q;bi=i}});d.b=bi}});
-        if(t>3.2){state='collect';t=0;say('collect');mark(2)}}
-      if(auto){auto.t+=dt;var k=auto.t,p=auto.path,seg=Math.min(p.length-2,Math.floor(k/1.1)),f=Math.min(1,(k-seg*1.1)/1.1),e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;
-        M.x=p[seg][0]+(p[seg+1][0]-p[seg][0])*e;M.y=p[seg][1]+(p[seg+1][1]-p[seg][1])*e;if(k>=(p.length-1)*1.1)auto=null}
-      var pulling=state==='collect'&&M.y+M.h/2>L.water-10;
+      if(lift){M.y-=dt*700;if(M.y<=lift.y){M.y=lift.y;lift=null}}
+      if(state==='drop'){dropT+=dt;if(beads.length<NB&&dropT>.28){dropT=0;beads.push({x:A.bx+(rnd()-.5)*4,y:A.tip+R,vx:(rnd()-.5)*30,vy:40,s:null})}
+        if(beads.length===NB&&dropT>1.6){state='catch';t=0;say('catch');mark(1)}}
+      // dirt in the dirty beaker settles onto free beads that sit in the water
+      if(state!=='drop')dirt.forEach(function(d){if(d.fa<1)d.fa=Math.min(1,d.fa+dt);if(d.b===-1&&d.can&&rnd()<dt*.8){var bi=-1,bd=1e9;beads.forEach(function(b,i){if(b.s||!inWater(A,b.x,b.y))return;var q=(b.x-d.x)*(b.x-d.x)+(b.y-d.y)*(b.y-d.y);if(q<bd){bd=q;bi=i}});if(bi>=0)d.b=bi}});
+      var pull=!lift&&tipIn(A);
       beads.forEach(function(b){
-        if(b.s){var hw=M.w/2+R-2,hh=M.h/2+R-2;b.s.x*=.96;b.s.y=b.s.y*.985+(M.h*.32)*.015;
-          if(Math.abs(b.s.x)<hw&&Math.abs(b.s.y)<hh){if(hw-Math.abs(b.s.x)<hh-Math.abs(b.s.y))b.s.x=(b.s.x<0?-1:1)*hw;else b.s.y=(b.s.y<0?-1:1)*hh}
-          b.x=M.x+b.s.x;b.y=M.y+b.s.y;return}
-        var inW=b.y>L.water;b.vy+=(inW?260:1400)*dt;
-        if(pulling){var n=onMag(b.x,b.y),dx=n.x-b.x,dy=n.y-b.y,dd=Math.sqrt(dx*dx+dy*dy)||1;
-          if(dd<240){var fa=5200000/Math.pow(dd+40,2.2);b.vx+=dx/dd*fa*dt;b.vy+=dy/dd*fa*dt}
+        if(b.s){stuckOffsetsGather(b);return}
+        var inW=b.y>A.water;b.vy+=(inW?260:1400)*dt;
+        if(pull){var nx=Math.max(M.x-M.w/2,Math.min(M.x+M.w/2,b.x)),ny=Math.max(M.y-M.h/2,Math.min(M.y+M.h/2,b.y)),dx=nx-b.x,dy=ny-b.y,dd=Math.sqrt(dx*dx+dy*dy)||1;
+          if(dd<130){var fa=5200000/Math.pow(dd+40,2.2)*(tall?1.6:1);b.vx+=dx/dd*fa*dt;b.vy+=dy/dd*fa*dt}
           if(dd<R+3)b.s={x:b.x-M.x,y:b.y-M.y}}
         if(inW){b.vx*=Math.pow(.12,dt);b.vy*=Math.pow(.2,dt)}
-        b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.y>L.top)walls(b)});
-      for(var i=0;i<beads.length;i++)for(var j=i+1;j<beads.length;j++){var a=beads[i],c=beads[j];if(a.s&&c.s){var ex=c.s.x-a.s.x,ey=c.s.y-a.s.y,eq=ex*ex+ey*ey;if(eq<4*R*R&&eq>0){var ed=Math.sqrt(eq),eo=(2*R-ed)/2;a.s.x-=ex/ed*eo;a.s.y-=ey/ed*eo;c.s.x+=ex/ed*eo;c.s.y+=ey/ed*eo}continue}var dx=c.x-a.x,dy=c.y-a.y,q=dx*dx+dy*dy;
-        if(q<4*R*R&&q>0){var dd=Math.sqrt(q),o=(2*R-dd)/2,nx=dx/dd,ny=dy/dd;if(!a.s){a.x-=nx*o;a.y-=ny*o}if(!c.s){c.x+=nx*o;c.y+=ny*o}
-          if(a.s&&!c.s&&dd<2*R+1)c.s={x:c.x-M.x,y:c.y-M.y};if(c.s&&!a.s&&dd<2*R+1)a.s={x:a.x-M.x,y:a.y-M.y}}}
-      if(state==='collect'&&beads.length&&beads.every(function(b){return b.s})&&M.y+M.h/2<L.water-6){state='out';say('out');bReuse.hidden=false;bAuto.hidden=true}
-      if(state==='rinse'){rinse+=dt;dirt.forEach(function(d){if(d.b>=0){d.vy+=300*dt;d.dy+=d.vy*dt;d.al=Math.max(0,d.al-dt*.9)}});
-        if(rinse>1.6){beads.forEach(function(b){b.s=null;b.vx=(rnd()-.5)*40;b.vy=30});newWater();state='catch';t=0;cycle++;say('catch');mark(1);auto=null;M.drag=null;
-          setTimeout(function(){if(!M.drag&&!auto)home()},900)}}
+        b.x+=b.vx*dt;b.y+=b.vy*dt});
+      for(var i=0;i<beads.length;i++)for(var j=i+1;j<beads.length;j++){var a=beads[i],c=beads[j],dx=c.x-a.x,dy=c.y-a.y,q=dx*dx+dy*dy;
+        if(q<4*R*R&&q>0){var dd=Math.sqrt(q),o=(2*R-dd)/2,nx=dx/dd,ny=dy/dd;
+          if(a.s&&c.s){a.s.x-=nx*o;a.s.y-=ny*o;c.s.x+=nx*o;c.s.y+=ny*o}
+          else{if(!a.s){a.x-=nx*o*(c.s?2:1);a.y-=ny*o*(c.s?2:1)}if(!c.s){c.x+=nx*o*(a.s?2:1);c.y+=ny*o*(a.s?2:1)}
+}}}
+      for(var it=0;it<4;it++){for(i=0;i<beads.length;i++)for(j=i+1;j<beads.length;j++){var p1=beads[i],p2=beads[j];if(!p1.s||!p2.s)continue;var ex=p2.s.x-p1.s.x,ey=p2.s.y-p1.s.y,eq=ex*ex+ey*ey;if(eq<4*R*R){var ed=Math.sqrt(eq)||.01,eo=(2*R-ed)/2;if(!eq){ex=1;ey=0;ed=1}p1.s.x-=ex/ed*eo;p1.s.y-=ey/ed*eo;p2.s.x+=ex/ed*eo;p2.s.y+=ey/ed*eo}}clampAll()}
+      [['A',A],['B',B]].forEach(function(q){var k=q[1],now=magIn(q[1])&&M.y+M.h/2>k.water;if(now!==lastTip[q[0]])ripples.push({x:M.x,k:k,t:0});lastTip[q[0]]=now});
+      beads.forEach(function(b){var w=b.y>A.water;if(b.w!==undefined&&w!==b.w&&b.x>A.x0&&b.x<A.x1)ripples.push({x:b.x,k:A,t:0});b.w=w});
+      ripples=ripples.filter(function(r){r.t+=dt;return r.t<.7});
+      var stuck=beads.filter(function(b){return b.s}).length;
+      if(state==='catch'){mark(stuck?2:1);
+        if(stuck===NB&&!tipIn(A)){state='out';say('out');mark(3)}
+        else if(stuck&&!tipIn(A)&&hintKey!=='some')say('some');
+        else if(tipIn(A)&&hintKey==='some')say('catch')}
+      // rinse: moving the beads through clean water washes the dirt off, into the clean beaker
+      if(state==='out'&&tipIn(B)){var wash=Math.min(1,Math.abs(M.vx)*.02+Math.abs(dt)*.15);
+        dirt.forEach(function(d){if(d.b>=0&&d.loose&&rnd()<wash*.35){var b=beads[d.b];rdirt.push({x:Math.max(B.x0+TH+4,Math.min(B.x1-TH-4,b.x+(rnd()-.5)*40)),y:Math.max(B.water+4,b.y),r:d.r,vy:rnd()*10,g:20+rnd()*40});d.b=-2}});
+        if(!dirt.some(function(d){return d.b>=0&&d.loose})){state='clean';newWater();say('clean');mark(4)}}
+      rdirt.forEach(function(d){if(d.y<B.bot-TH-d.r-2){d.vy+=d.g*dt;d.vy*=Math.pow(.3,dt);d.y+=d.vy*dt}});
     }
-    function water(){
-      var x0=L.bx-L.bw/2,x1=L.bx+L.bw/2,free=dirt.filter(function(d){return d.b<0&&d.al>0}).length/Math.max(1,dirt.length);
-      var g=cx.createLinearGradient(0,L.water,0,L.bot);
-      g.addColorStop(0,'rgba('+(120+40*free|0)+','+(150-30*free|0)+','+(150-60*free|0)+','+(.22+.3*free)+')');
-      g.addColorStop(1,'rgba('+(90+40*free|0)+','+(120-20*free|0)+','+(125-50*free|0)+','+(.35+.3*free)+')');
-      cx.fillStyle=g;cx.beginPath();cx.moveTo(x0+4,L.water);cx.lineTo(x1-4,L.water);cx.lineTo(x1-4,L.bot-14);cx.quadraticCurveTo(x1-4,L.bot-2,x1-18,L.bot-2);cx.lineTo(x0+18,L.bot-2);cx.quadraticCurveTo(x0+4,L.bot-2,x0+4,L.bot-14);cx.closePath();cx.fill();
-      cx.strokeStyle='rgba(220,245,250,.55)';cx.lineWidth=1.5;cx.beginPath();cx.ellipse(L.bx,L.water,L.bw/2-4,6,0,0,7);cx.stroke();
-    }
-    function beaker(){
-      var x0=L.bx-L.bw/2,x1=L.bx+L.bw/2;
-      cx.strokeStyle='rgba(225,245,250,.75)';cx.lineWidth=3;cx.beginPath();cx.moveTo(x0-10,L.top-8);cx.quadraticCurveTo(x0,L.top-4,x0,L.top+8);cx.lineTo(x0,L.bot-16);cx.quadraticCurveTo(x0,L.bot,x0+18,L.bot);cx.lineTo(x1-18,L.bot);cx.quadraticCurveTo(x1,L.bot,x1,L.bot-16);cx.lineTo(x1,L.top);cx.stroke();
-      cx.strokeStyle='rgba(225,245,250,.35)';cx.beginPath();cx.ellipse(L.bx,L.top,L.bw/2,8,0,0,7);cx.stroke();
-      var hl=cx.createLinearGradient(x0,0,x0+40,0);hl.addColorStop(0,'rgba(255,255,255,.28)');hl.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=hl;cx.fillRect(x0+6,L.top+14,26,L.bh-40);
-      cx.fillStyle='rgba(255,255,255,.12)';cx.fillRect(x1-24,L.top+20,6,L.bh-60);
-      cx.strokeStyle='rgba(225,245,250,.4)';cx.lineWidth=1.5;for(var i=1;i<6;i++){var y=L.bot-i*(L.bh/6.4);cx.beginPath();cx.moveTo(x0+12,y);cx.lineTo(x0+(i%2?40:28),y);cx.stroke()}
-      cx.fillStyle='rgba(0,0,0,.25)';cx.beginPath();cx.ellipse(L.bx,L.bot+6,L.bw/2+20,10,0,0,7);cx.fill();
-    }
-    function syringe(){
-      var x=L.bx,tip=L.tip,a=state==='drop'?1:(state==='catch'&&cycle===1?Math.max(0,1-t*1.5):0);if(a<=0)return;cx.globalAlpha=a;
+    function release(){ // the magnet is lifted out of its sleeve; the beads fall into the new water
+      if(state!=='clean'||!tipIn(A))return;
+      beads.forEach(function(b){if(b.s&&b.s.y<M.h/2){b.x=M.x+(b.s.x<0?-1:1)*(M.w/2+R+1)}b.s=null;b.vx=(rnd()-.5)*40;b.vy=20});cycle++; // beads above the tip slide off the sides as the magnet lifts
+      state='catch';t=0;say('catch');mark(1);M.drag=null;
+      lift={y:A.top-M.h/2-50}}
+    // ---- drawing
+    function water(k,f,clean){var g=cx.createLinearGradient(0,k.water,0,k.bot);
+      if(clean){g.addColorStop(0,'rgba(150,215,225,'+(.18+.25*f)+')');g.addColorStop(1,'rgba(120,190,205,'+(.28+.25*f)+')')}
+      else{g.addColorStop(0,'rgba('+(120+40*f|0)+','+(150-30*f|0)+','+(150-60*f|0)+','+(.24+.3*f)+')');g.addColorStop(1,'rgba('+(90+40*f|0)+','+(120-20*f|0)+','+(125-50*f|0)+','+(.36+.3*f)+')')}
+      cx.fillStyle=g;cx.beginPath();cx.moveTo(k.x0+TH,k.water);cx.lineTo(k.x1-TH,k.water);cx.lineTo(k.x1-TH,k.bot-TH-10);cx.quadraticCurveTo(k.x1-TH,k.bot-TH,k.x1-TH-12,k.bot-TH);cx.lineTo(k.x0+TH+12,k.bot-TH);cx.quadraticCurveTo(k.x0+TH,k.bot-TH,k.x0+TH,k.bot-TH-10);cx.closePath();cx.fill();
+      cx.strokeStyle='rgba(220,245,250,.5)';cx.lineWidth=1.5;cx.beginPath();cx.ellipse(k.bx,k.water,k.bw/2-TH,5,0,0,7);cx.stroke()}
+    function glass(k){
+      cx.fillStyle='rgba(225,245,250,.22)';cx.fillRect(k.x0,k.top,TH,k.bh-12);cx.fillRect(k.x1-TH,k.top,TH,k.bh-12);cx.fillRect(k.x0+12,k.bot-TH,k.bw-24,TH);
+      cx.strokeStyle='rgba(225,245,250,.75)';cx.lineWidth=2.5;cx.beginPath();cx.moveTo(k.x0-8,k.top-6);cx.quadraticCurveTo(k.x0,k.top-3,k.x0,k.top+8);cx.lineTo(k.x0,k.bot-14);cx.quadraticCurveTo(k.x0,k.bot,k.x0+14,k.bot);cx.lineTo(k.x1-14,k.bot);cx.quadraticCurveTo(k.x1,k.bot,k.x1,k.bot-14);cx.lineTo(k.x1,k.top);cx.stroke();
+      cx.strokeStyle='rgba(225,245,250,.4)';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(k.x0+TH,k.top+6);cx.lineTo(k.x0+TH,k.bot-TH-8);cx.moveTo(k.x1-TH,k.top+6);cx.lineTo(k.x1-TH,k.bot-TH-8);cx.stroke();
+      var hl=cx.createLinearGradient(k.x0,0,k.x0+36,0);hl.addColorStop(0,'rgba(255,255,255,.22)');hl.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=hl;cx.fillRect(k.x0+TH,k.top+14,24,k.bh-40);
+      for(var i=1;i<5;i++){var y=k.bot-i*(k.bh/5.2);cx.beginPath();cx.moveTo(k.x0+TH+4,y);cx.lineTo(k.x0+TH+(i%2?26:16),y);cx.stroke()}
+      cx.fillStyle='rgba(0,0,0,.25)';cx.beginPath();cx.ellipse(k.bx,k.bot+6,k.bw/2+16,9,0,0,7);cx.fill()}
+    function label(k,s){cx.fillStyle='rgba(235,245,247,.75)';cx.font='600 '+(tall?30:20)+'px "IBM Plex Sans",sans-serif';cx.textAlign='center';cx.fillText(s,k.bx,k.bot+(tall?52:36));cx.textAlign='left'}
+    function syringe(){var sc=Math.min(1,(A.tip-12)/304);cx.save();cx.translate(A.bx,A.tip);cx.scale(sc,sc);cx.translate(-A.bx,-A.tip);syr();cx.restore()}
+    function syr(){var x=A.bx,tip=A.tip,a=state==='drop'?1:Math.max(0,1-dropT*.8+.0);if(state!=='drop'||a<=0)return;
       cx.strokeStyle='#9aa5ab';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,tip);cx.lineTo(x,tip-70);cx.stroke();
       var g=cx.createLinearGradient(x-18,0,x+18,0);g.addColorStop(0,'rgba(230,240,245,.35)');g.addColorStop(.5,'rgba(255,255,255,.7)');g.addColorStop(1,'rgba(210,225,230,.3)');
-      var fill=state==='drop'?Math.max(.15,1-beads.length/NB):.15;
-      cx.fillStyle='rgba(20,22,24,.9)';cx.fillRect(x-14,tip-70-120*fill,28,120*fill);cx.fillStyle=g;cx.fillRect(x-17,tip-230,34,160);cx.fillStyle='#c9d3d7';cx.fillRect(x-24,tip-236,48,8);cx.fillRect(x-4,tip-300,8,66);cx.fillRect(x-20,tip-304,40,8);
-      cx.globalAlpha=1}
-    function bead(b){
-      cx.fillStyle='rgba(0,0,0,.25)';cx.beginPath();cx.ellipse(b.x+3,b.y+R*.9,R*.9,R*.3,0,0,7);cx.fill();
+      var fill=Math.max(.12,1-beads.length/NB);cx.fillStyle='rgba(20,22,24,.9)';cx.fillRect(x-14,tip-70-120*fill,28,120*fill);cx.fillStyle=g;cx.fillRect(x-17,tip-230,34,160);cx.fillStyle='#c9d3d7';cx.fillRect(x-24,tip-236,48,8);cx.fillRect(x-4,tip-300,8,66);cx.fillRect(x-20,tip-304,40,8)}
+    function bead(b){cx.fillStyle='rgba(0,0,0,.25)';cx.beginPath();cx.ellipse(b.x+3,b.y+R*.9,R*.9,R*.3,0,0,7);cx.fill();
       var g=cx.createRadialGradient(b.x-R*.35,b.y-R*.4,1,b.x,b.y,R);g.addColorStop(0,'#5b6266');g.addColorStop(.45,'#23282b');g.addColorStop(1,'#0b0d0e');cx.fillStyle=g;cx.beginPath();cx.arc(b.x,b.y,R,0,7);cx.fill();
       cx.fillStyle='rgba(255,255,255,.35)';cx.beginPath();cx.arc(b.x-R*.38,b.y-R*.42,R*.22,0,7);cx.fill()}
     function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
-    function magnet(){
-      var x=M.x-M.w/2,y=M.y-M.h/2,g=cx.createLinearGradient(x,0,x+M.w,0);g.addColorStop(0,'#6d767b');g.addColorStop(.3,'#eef2f4');g.addColorStop(.55,'#b3bbc0');g.addColorStop(1,'#5d656a');
-      cx.fillStyle='rgba(0,0,0,.25)';rr(x+6,y+8,M.w,M.h,10);cx.fill();
-      cx.fillStyle=g;rr(x,y,M.w,M.h,10);cx.fill();cx.fillStyle='rgba(0,0,0,.18)';cx.fillRect(x,y+M.h*.5-1,M.w,2);
+    function magnet(){var x=M.x-M.w/2,y=M.y-M.h/2,g=cx.createLinearGradient(x,0,x+M.w,0);g.addColorStop(0,'#6d767b');g.addColorStop(.3,'#eef2f4');g.addColorStop(.55,'#b3bbc0');g.addColorStop(1,'#5d656a');
+      if(!magIn(A)&&!magIn(B)){cx.fillStyle='rgba(0,0,0,.25)';rr(x+6,y+8,M.w,M.h,10);cx.fill()}cx.fillStyle=g;rr(x,y,M.w,M.h,10);cx.fill();cx.fillStyle='rgba(0,0,0,.18)';cx.fillRect(x,y+M.h*.5-1,M.w,2);
       cx.strokeStyle='rgba(255,255,255,.5)';cx.lineWidth=1;rr(x+.5,y+.5,M.w-1,M.h-1,10);cx.stroke()}
+    function dot(x,y,r,al){cx.globalAlpha=al;cx.fillStyle='#8a6640';cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.globalAlpha=1}
     function draw(){
-      var bg=cx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0C2A33');bg.addColorStop(.7,'#14404B');bg.addColorStop(.72,'#0F2F38');bg.addColorStop(1,'#0B222A');cx.fillStyle=bg;cx.fillRect(0,0,W,H);
-      var sp=cx.createRadialGradient(L.bx,L.top,10,L.bx,L.top,W*.6);sp.addColorStop(0,'rgba(127,224,212,.14)');sp.addColorStop(1,'rgba(127,224,212,0)');cx.fillStyle=sp;cx.fillRect(0,0,W,H);
-      water();
+      var bg=cx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0C2A33');bg.addColorStop(A.bot/H-.02,'#14404B');bg.addColorStop(A.bot/H,'#0F2F38');bg.addColorStop(1,'#0B222A');cx.fillStyle=bg;cx.fillRect(0,0,W,H);
+      var free=dirt.filter(function(d){return d.b===-1}).length/Math.max(1,dirt.filter(function(d){return d.b!==-2}).length);
+      water(A,.9+.1*free,false);water(B,Math.min(1,rdirt.length/90),true);
       var now=performance.now()/1000;
-      dirt.forEach(function(d){if(d.al<=0)return;var x,y;
-        if(d.b>=0&&beads[d.b]){var b=beads[d.b];x=b.x+Math.cos(d.a)*(R+1.5);y=b.y+Math.sin(d.a)*(R+1.5)+d.dy}else{x=d.x+Math.sin(now*.8+d.ph)*5;y=d.y+Math.cos(now*.6+d.ph)*4}
-        cx.globalAlpha=d.al*.85;cx.fillStyle='#8a6640';cx.beginPath();cx.arc(x,y,d.r,0,7);cx.fill();cx.globalAlpha=1});
-      beads.forEach(bead);beaker();syringe();magnet();
+      dirt.forEach(function(d){if(d.b===-2)return;if(d.b>=0&&beads[d.b]){var b=beads[d.b];dot(b.x+Math.cos(d.a)*(R+1),b.y+Math.sin(d.a)*(R+1),d.r,.6)}
+        else dot(d.x+Math.sin(now*.8+d.ph)*4,d.y+Math.cos(now*.6+d.ph)*3,d.r,.55*d.fa)});
+      rdirt.forEach(function(d){dot(d.x,d.y,d.r,.7)});
+      ripples.forEach(function(r){var a=1-r.t/.7;cx.strokeStyle='rgba(230,248,250,'+(.6*a)+')';cx.lineWidth=1.5;cx.beginPath();cx.ellipse(r.x,r.k.water,8+r.t*70,2+r.t*6,0,0,7);cx.stroke()});
+      beads.forEach(bead);glass(A);glass(B);label(A,TXT[lang()].dirty);label(B,TXT[lang()].cleanw);syringe();magnet();[A,B].forEach(function(k){if(magIn(k)&&M.y+M.h/2>k.water){var y0=Math.max(k.water,M.y-M.h/2);cx.fillStyle=k===B?'rgba(150,215,225,.22)':'rgba(150,130,100,.28)';cx.fillRect(M.x-M.w/2,y0,M.w,M.y+M.h/2-y0)}});
       mag.style.transform='translate('+((M.x-M.w/2-8)*scale)+'px,'+((M.y-M.h/2-8)*scale)+'px)';mag.style.width=(M.w+16)*scale+'px';mag.style.height=(M.h+16)*scale+'px';
     }
     function loop(now){var dt=Math.min(.033,(now-(last||now))/1000);last=now;step(dt);draw();if(visible)requestAnimationFrame(loop);else{running=false;last=0}}
-    // capture the pointer on the magnet only, so the page still scrolls everywhere else
+    // pointer capture on the magnet only, so the page still scrolls everywhere else
     function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/scale,y:(e.clientY-r.top)/scale}}
-    mag.addEventListener('pointerdown',function(e){mag.setPointerCapture(e.pointerId);auto=null;var p=pos(e);M.drag={ox:p.x-M.x,oy:p.y-M.y}});
-    mag.addEventListener('pointermove',function(e){if(!M.drag)return;var p=pos(e);M.x=Math.max(30,Math.min(W-30,p.x-M.drag.ox));M.y=Math.max(70,Math.min(H-60,p.y-M.drag.oy))});
-    function end(){M.drag=null}mag.addEventListener('pointerup',end);mag.addEventListener('pointercancel',end);
-    mag.addEventListener('keydown',function(e){var d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];if(d){e.preventDefault();auto=null;M.x=Math.max(30,Math.min(W-30,M.x+d[0]));M.y=Math.max(70,Math.min(H-60,M.y+d[1]))}});
-    function autoPath(){var lo=L.bot-M.h/2-8;return[[M.x,M.y],[L.bx+L.bw/2-40,L.water+20],[L.bx+L.bw/2-40,lo],[L.bx-L.bw/2+40,lo],[L.bx,lo-30],[L.bx,L.top-M.h/2-40]]}
-    bAuto.addEventListener('click',function(){if(state==='collect')auto={t:0,path:autoPath()}});
-    bReuse.addEventListener('click',function(){if(state!=='out')return;state='rinse';rinse=0;say('rinse');mark(3);bReuse.hidden=true;bAuto.hidden=false});
+    mag.addEventListener('pointerdown',function(e){if(lift)return;mag.setPointerCapture(e.pointerId);var p=pos(e);M.drag={ox:p.x-M.x,oy:p.y-M.y}});
+    mag.addEventListener('pointermove',function(e){if(!M.drag)return;var p=pos(e);moveMag(p.x-M.drag.ox,p.y-M.drag.oy)});
+    function end(){if(!M.drag)return;M.drag=null;release()}mag.addEventListener('pointerup',end);mag.addEventListener('pointercancel',function(){M.drag=null});
+    mag.addEventListener('keydown',function(e){if(lift)return;var d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];
+      if(d){e.preventDefault();moveMag(M.x+d[0],M.y+d[1])}else if(e.key===' '||e.key==='Enter'){e.preventDefault();release()}});
     addEventListener('resize',layout);layout();reset();draw();
     new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible&&!running){running=true;requestAnimationFrame(loop)}}).observe(cv);
-    // self-check: simulate a whole cycle headlessly, the auto magnet must collect every bead
-    function selfCheck(){reset();for(var i=0;i<600&&state!=='collect';i++)step(1/60);if(state!=='collect')return'no-collect';auto={t:0,path:autoPath()};for(i=0;i<900&&state!=='out';i++)step(1/60);var ok=state==='out';reset();return ok||'not-out:'+beads.filter(function(b){return!b.s}).length}
-    return{say:function(){say(state==='out'?'out':state==='rinse'?'rinse':state)},selfCheck:selfCheck};
+    // invariants a test can call at any moment: returns [] when nothing physically impossible is on screen
+    function check(){var e=[],f=function(v){return isFinite(v)};
+      if(!f(M.x)||!f(M.y))e.push('magnet NaN');if(!magOk(M.x,M.y)&&!lift)e.push('magnet inside glass');
+      beads.forEach(function(b,i){if(!f(b.x)||!f(b.y))return e.push('bead'+i+' NaN');
+        if(!b.s){if(b.x<A.x0+TH+R-1||b.x>A.x1-TH-R+1||b.y>A.bot-TH-R+1)e.push('bead'+i+' outside dirty beaker');if(b.y>A.top&&!(b.x>A.x0&&b.x<A.x1))e.push('bead'+i+' in glass')}
+        else{[A,B].forEach(function(k){if(b.y+R>k.top+1&&b.x+R>k.x0&&b.x-R<k.x0+TH)e.push('bead'+i+' crosses left wall');if(b.y+R>k.top+1&&b.x-R<k.x1&&b.x+R>k.x1-TH)e.push('bead'+i+' crosses right wall')});
+          var gx=Math.max(0,Math.abs(b.x-M.x)-M.w/2),gy=Math.max(0,Math.abs(b.y-M.y)-M.h/2);if(Math.sqrt(gx*gx+gy*gy)>R*8)e.push('bead'+i+' detached from magnet');
+          if(b.y+R>A.bot+1)e.push('bead'+i+' below bench')}
+        var ex=Math.abs(b.x-M.x),ey=Math.abs(b.y-M.y);if(ex<M.w/2+R-3&&ey<M.h/2+R-3&&ex<M.w/2-1&&ey<M.h/2-1)e.push('bead'+i+' inside magnet')});
+      return e}
+    function play(path,stepsPer){var bad=[];path.forEach(function(p){for(var i=0;i<(stepsPer||20);i++){moveMag(M.x+(p[0]-M.x)/((stepsPer||20)-i),M.y+(p[1]-M.y)/((stepsPer||20)-i));step(1/60);bad=bad.concat(check())}});return bad}
+    function selfCheck(){reset();var bad=[];for(var i=0;i<700&&state==='drop';i++){step(1/60);bad=bad.concat(check())}
+      for(i=0;i<500;i++)step(1/60);
+      var lo=A.bot-TH-M.h/2-4;bad=bad.concat(play([[A.x1-TH-M.w/2-2,A.top-M.h/2-10],[A.x1-TH-M.w/2-2,lo],[A.x0+TH+M.w/2+2,lo],[A.bx,lo],[A.bx,A.top-M.h/2-20]],40));
+      var up=Math.min(A.top,B.top)-M.h/2-40,s1=state;bad=bad.concat(play([[A.bx,up],[B.bx,up],[B.bx,B.bot-TH-M.h/2-4]],30));
+      for(i=0;i<40&&state==='out';i++)bad=bad.concat(play([[B.x0+TH+M.w/2+2,M.y],[B.x1-TH-M.w/2-2,M.y]],12));
+      var s2=state;bad=bad.concat(play([[B.bx,up],[A.bx,up],[A.bx,A.water+M.h/2]],30));release();for(i=0;i<120;i++){step(1/60);bad=bad.concat(check())}
+      var res={collect:s1,rinse:s2,after:state,cycle:cycle,violations:bad.slice(0,5),count:bad.length};reset();return res}
+    return{say:function(){if(hintKey)say(hintKey)},selfCheck:selfCheck,check:check,_s:function(){return{state:state,M:M,A:A,B:B,beads:beads,stuck:beads.filter(function(b){return b.s}).length}},moveMag:moveMag,step:step,release:release,reset:reset};
   })();
+  window.__game=G;
 
   // ---- before/after compare (Pointer Events + keyboard), auto-inits on [data-image-compare]
   function createImageCompare(el,o){
@@ -763,6 +872,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   var col=document.querySelector('.collage'),hero=document.querySelector('.hero');
   if(!reduce)addEventListener('scroll',function(){var k=clamp(scrollY/hero.offsetHeight);col.style.rotate='x '+(k*28).toFixed(2)+'deg';col.style.scale=(1-k*.1).toFixed(3)},{passive:true});
 
+  // ---- recipe steps open one after another as they reach the middle of the screen
+  var rList=document.getElementById('recipe'),rItems=[].slice.call(rList.children);
+  function rOpen(){var n=0;rItems.forEach(function(li){var on=reduce||li.getBoundingClientRect().top<innerHeight*.72;li.classList.toggle('open',on);if(on)n++});rList.style.setProperty('--fill',Math.max(0,n-1)/(rItems.length-1))}
+  addEventListener('scroll',rOpen,{passive:true});rOpen();
+
+  // ---- copper before/after: tabs, arrow keys, or a horizontal swipe on the photo
+  var CU={en:[['5 ppm','Copper sulfate solution we prepared. Deep colour on the test kit.'],['Lighter colour','After an hour with 30 beads the kit colour faded, so some copper was taken up. We have not read an exact ppm yet.']],
+          tr:[['5 ppm','Hazırladığımız bakır sülfat çözeltisi. Test kitinde koyu renk.'],['Daha açık renk','30 boncukla bir saat sonra kitin rengi açıldı; yani bakırın bir kısmı tutuldu. Kesin ppm değerini henüz okumadık.']]};
+  var cuK=0,seg=document.querySelector('.seg'),cuTabs=[].slice.call(seg.querySelectorAll('button')),cuImgs=[].slice.call(document.querySelectorAll('.cu-img'));
+  function cuSet(k){cuK=k;seg.dataset.k=k;cuTabs.forEach(function(b,i){b.setAttribute('aria-selected',i===k);b.tabIndex=i===k?0:-1});cuImgs.forEach(function(im,i){im.classList.toggle('on',i===k)});
+    var v=CU[document.documentElement.lang==='tr'?'tr':'en'][k];document.getElementById('cuBig').textContent=v[0];document.getElementById('cuSmall').textContent=v[1]}
+  cuTabs.forEach(function(b,i){b.addEventListener('click',function(){cuSet(i)});b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();cuSet(1-cuK);cuTabs[cuK].focus()}})});
+  var cuS=document.getElementById('cuStage'),sx=null;
+  cuS.addEventListener('pointerdown',function(e){sx=e.clientX});
+  cuS.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)cuSet(dx<0?1:0);else cuSet(1-cuK)});
+  cuSet(0);
+
   // ---- TR / EN. shortcut: alt texts stay English, translate them if a Turkish screen-reader audience matters
   var langBtns=[].slice.call(document.querySelectorAll('.lang button'));
   function setLang(l){
@@ -770,9 +896,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     document.querySelectorAll('[data-tr]').forEach(function(el){if(el.dataset.en==null)el.dataset.en=el.innerHTML;el.innerHTML=l==='tr'?el.dataset.tr:el.dataset.en});
     document.querySelectorAll('[data-tr-aria]').forEach(function(el){if(el.dataset.enAria==null)el.dataset.enAria=el.getAttribute('aria-label');el.setAttribute('aria-label',l==='tr'?el.dataset.trAria:el.dataset.enAria)});
     langBtns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
-    document.title=l==='tr'?'AquaVera MagBeads · Gri su için biyoboncuklar':'AquaVera MagBeads · Biobeads for greywater';
+    document.title=l==='tr'?'AquaVera MagBeads · Kullanılmış evsel su için manyetik boncuklar':'AquaVera MagBeads · Magnetic beads for used household water';
     try{localStorage.setItem('lang',l)}catch(e){}
-    G.say();
+    G.say();if(typeof cuSet==="function")cuSet(cuK);
   }
   langBtns.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.l)})});
   var q=new URLSearchParams(location.search).get('lang'),saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
@@ -780,7 +906,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   window.__setLang=setLang;
 
   // self-check for the test harness
-  window.__selfCheck=function(){for(var p=0;p<=1;p+=.05)zdraw(p);if(G.selfCheck()!==true)return"game:"+G.selfCheck();var c=compares[0];c.setPosition(150);var hi=c.getPosition();c.setPosition(-5);var lo=c.getPosition();c.setPosition(50);return hi===100&&lo===0};
+  window.__selfCheck=function(){for(var p=0;p<=1;p+=.05)zdraw(p);var gr=G.selfCheck();if(gr.count||gr.after!=="catch"||gr.cycle!==2)return"game:"+JSON.stringify(gr);var c=compares[0];c.setPosition(150);var hi=c.getPosition();c.setPosition(-5);var lo=c.getPosition();c.setPosition(50);return hi===100&&lo===0};
   window.__zoomAt=zdraw;
 })();
 </script>

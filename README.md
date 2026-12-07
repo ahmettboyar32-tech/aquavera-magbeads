@@ -29,7 +29,7 @@ A single static page, no build step, no external requests. Opens offline from a 
 ```
 index.html            the whole site (HTML, CSS, JS)
 assets/
-  fonts/              self-hosted Schibsted Grotesk (variable)
+  fonts/              self-hosted IBM Plex Sans (variable) and IBM Plex Mono
   seq/                241-frame WebP sequence for the scroll-linked zoom (AI animation)
   docs/               downloadable PDFs
   img/                lab photos, team photo, video posters
